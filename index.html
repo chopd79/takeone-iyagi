@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090B11">
+<title>AI작가 이야기 · AI 플랫폼 시안</title>
+<meta name="description" content="AI 작가 ‘이야기’ — 설정 바이블을 고정하고 기획부터 시나리오까지 5단계로 집필하는 장편 창작 플랫폼. 완료된 단계도 수정하고, 이후 단계만 다시 생성합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="㈜테이크원">
+<meta property="og:title" content="AI작가 이야기">
+<meta property="og:description" content="100쪽을 넘겨도 설정은 무너지지 않습니다. 설정 바이블 고정 + 5단계 집필 구조로 장편의 호흡을 끝까지 유지하는 AI 작가.">
+<meta property="og:url" content="https://takeone-iyagi.netlify.app/">
+<style>
+/* ============================================================
+   1. Tokens
+   ============================================================ */
+:root{
+  --bg:#090B11;
+  --bg-2:#0F131D;
+  --card:#0E121B;
+  --card-2:#121826;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --txt:#EEF0F6;
+  --txt-2:#A6ADBF;
+  --txt-3:#6E7689;
+  --ind:#6366F1;
+  --vio:#7C3AED;
+  --grad:linear-gradient(135deg,#6366F1 0%,#7C3AED 100%);
+  --ok:#34D399;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --max:1180px;
+  --r:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:var(--sans);font-size:16px;line-height:1.65;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:rgba(99,102,241,.35);color:#fff}
+:focus-visible{outline:2px solid var(--ind);outline-offset:3px;border-radius:6px}
+
+/* ambient light */
+body::before{
+  content:'';position:fixed;inset:-30% -15% auto -15%;height:82vh;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(46% 56% at 18% 8%, rgba(99,102,241,.22), transparent 72%),
+    radial-gradient(42% 50% at 88% 2%, rgba(124,58,237,.18), transparent 72%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(80% 50% at 50% 0%,#000 20%,transparent 85%);
+  -webkit-mask-image:radial-gradient(80% 50% at 50% 0%,#000 20%,transparent 85%);
+}
+.wrap{position:relative;z-index:1}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ============================================================
+   2. Type
+   ============================================================ */
+h1,h2,h3,h4{margin:0;letter-spacing:-.04em;line-height:1.18;font-weight:700}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--txt-3);
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ind);box-shadow:0 0 0 4px rgba(99,102,241,.16)}
+h1{font-size:clamp(29px,4.1vw,46px);font-weight:750;letter-spacing:-.045em;word-break:keep-all}
+h2{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.042em;word-break:keep-all}
+.grad{background:linear-gradient(100deg,#A5B4FC 0%,#8B5CF6 48%,#C4B5FD 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:20px 0 0;max-width:60ch;color:var(--txt-2);font-size:clamp(14.6px,1.4vw,16.4px);line-height:1.86}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   3. Buttons / chips
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:50px;padding:0 23px;border-radius:12px;font-size:14.5px;font-weight:650;letter-spacing:-.015em;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+  white-space:nowrap;
+}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 10px 26px -8px rgba(99,102,241,.65),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 16px 34px -10px rgba(99,102,241,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.ghost{border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--txt)}
+.btn.ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.24)}
+.btn.sm{height:42px;padding:0 17px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt-2);white-space:nowrap;
+}
+.chip.ok{color:#7EE2B8;border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.08)}
+.chip.pro{color:#C4B5FD;border-color:rgba(139,92,246,.35);background:rgba(124,58,237,.14)}
+.chip.warn{color:#F3C169;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)}
+
+/* ============================================================
+   4. Nav
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:60;background:rgba(9,11,17,.74);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:30px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand svg{width:30px;height:30px}
+.brand b{font-size:15px;font-weight:700;letter-spacing:-.03em}
+.brand span.sub{font-size:10px;font-family:var(--mono);letter-spacing:.16em;color:var(--txt-3);display:block;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:26px;margin-left:auto}
+.nav-links a{font-size:13.5px;color:var(--txt-2);letter-spacing:-.01em;padding:6px 0;position:relative;transition:color .16s}
+.nav-links a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ind);transition:right .24s ease}
+.nav-links a:hover{color:var(--txt)}
+.nav-links a:hover::after{right:0}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--txt-2);transition:.18s;flex:0 0 auto}
+.nav-cta b{color:var(--txt);font-weight:600}
+.nav-cta span{font-family:var(--mono);font-size:10px;color:var(--txt-3)}
+.nav-cta:hover{border-color:rgba(99,102,241,.45);background:rgba(99,102,241,.1);color:var(--txt)}
+.nav-cta:hover span{color:#A5B4FC}
+
+/* ============================================================
+   5. Hero
+   ============================================================ */
+.hero{padding:84px 0 0;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:6px 13px 6px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:12px;color:var(--txt-2)}
+.hero-badge .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#C4B5FD;background:rgba(124,58,237,.2);border:1px solid rgba(139,92,246,.32);padding:3px 7px;border-radius:5px}
+.hero h1{margin-top:22px;line-height:1.22}
+.hero h1 em{font-style:normal;display:block}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-note{margin:16px 0 0;font-size:12.5px;color:var(--txt-3);display:flex;align-items:center;gap:8px}
+.hero-note i{width:1px;height:11px;background:var(--line-2)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:44px;border-top:1px solid var(--line);padding-top:22px}
+.hero-stats div{padding-right:12px}
+.hero-stats .k{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--txt);letter-spacing:-.02em}
+.hero-stats .k small{font-size:11px;color:var(--txt-3);margin-left:2px}
+.hero-stats .v{font-size:11.5px;color:var(--txt-3);margin-top:3px;letter-spacing:-.01em}
+
+/* app mock */
+.app{position:relative;border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(180deg,#101623 0%,#0A0E16 100%);box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(99,102,241,.06) inset;overflow:visible}
+.app::before{content:'';position:absolute;inset:-1px;border-radius:20px;background:linear-gradient(140deg,rgba(99,102,241,.35),transparent 40%,transparent 70%,rgba(124,58,237,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;pointer-events:none}
+.app-bar{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}
+.app-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3)}
+.app-bar .chip{margin-left:auto}
+.app-body{display:grid;grid-template-columns:150px 1fr}
+.app-rail{padding:12px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.app-rail .r{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;font-size:11px;color:var(--txt-3)}
+.app-rail .r .n{font-family:var(--mono);font-size:9.5px;color:var(--txt-3);opacity:.8}
+.app-rail .r.on{background:rgba(99,102,241,.14);color:var(--txt);box-shadow:inset 0 0 0 1px rgba(99,102,241,.28)}
+.app-rail .r.on .n{color:#A5B4FC}
+.app-rail .r .c{margin-left:auto;font-size:9px;color:var(--ok)}
+.app-doc{padding:16px 18px 22px;min-height:262px}
+.doc-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#8B93A8;text-transform:uppercase;margin-bottom:14px;display:flex;gap:10px}
+.doc-meta b{color:#C4B5FD;font-weight:500}
+.doc-line{height:7px;border-radius:3px;background:rgba(255,255,255,.09);margin-bottom:9px}
+.doc-line.w1{width:92%}.doc-line.w2{width:78%}.doc-line.w3{width:64%}.doc-line.w4{width:86%}
+.doc-line.cue{width:34%;background:rgba(165,180,252,.45)}
+.doc-line.dim{background:rgba(255,255,255,.055)}
+.doc-gap{height:16px}
+.doc-foot{display:flex;align-items:center;gap:6px;margin-top:20px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.1);font-family:var(--mono);font-size:9px;color:var(--txt-3);letter-spacing:.02em;flex-wrap:wrap}
+.doc-foot .af-ar{color:#A5B4FC}
+.doc-foot b{color:#7EE2B8;font-weight:500;border:1px solid rgba(52,211,153,.26);background:rgba(52,211,153,.07);border-radius:4px;padding:1px 5px;margin-left:auto}
+.bible-float{
+  position:absolute;left:-18px;bottom:-58px;display:flex;align-items:center;gap:11px;
+  padding:12px 15px;border-radius:14px;border:1px solid rgba(99,102,241,.4);
+  background:linear-gradient(160deg,#171B2E,#0E1220);
+  box-shadow:0 22px 50px -20px rgba(0,0,0,.9),0 0 0 1px rgba(99,102,241,.1);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.bible-float .lk{width:30px;height:30px;border-radius:9px;background:rgba(99,102,241,.16);display:grid;place-items:center;border:1px solid rgba(99,102,241,.3)}
+.bible-float .t1{font-size:12px;font-weight:650;letter-spacing:-.02em}
+.bible-float .t2{font-family:var(--mono);font-size:10px;color:var(--txt-3);margin-top:2px}
+.sprocket{height:16px;margin-top:88px;background-image:radial-gradient(circle at 7px 8px,rgba(255,255,255,.13) 2.1px,transparent 2.4px);background-size:20px 16px;opacity:.55}
+
+/* ============================================================
+   6. Sections
+   ============================================================ */
+.sec{padding:96px 0}
+.sec-head{max-width:760px}
+.sec-head .lead{max-width:none}
+.diff-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:center;margin-top:34px}
+.chart-card{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,#0D121C,#0A0E16);padding:22px 20px 14px}
+.chart-card .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.chart-card .cap .t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-3)}
+.legend{display:flex;gap:16px;font-size:11px;color:var(--txt-3)}
+.legend i{display:inline-block;width:16px;height:2px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend .g i{background:rgba(255,255,255,.3)}
+.legend .b i{background:linear-gradient(90deg,#6366F1,#A78BFA)}
+.chart-foot{font-size:11px;color:var(--txt-3);margin:2px 4px 0;line-height:1.6}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.cmp-card{border-radius:16px;padding:22px 22px 20px;border:1px solid var(--line);background:var(--card)}
+.cmp-card.bad{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+.cmp-card.good{border-color:rgba(99,102,241,.3);background:linear-gradient(180deg,rgba(99,102,241,.09),rgba(124,58,237,.03) 60%,transparent)}
+.cmp-card h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3);display:flex;align-items:center;gap:8px}
+.cmp-card.good h4{color:#C4B5FD}
+.cmp-card ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.cmp-card li{display:flex;gap:10px;font-size:13.6px;line-height:1.62;color:var(--txt-2)}
+.cmp-card li .ic{flex:0 0 auto;width:17px;height:17px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-family:var(--mono)}
+.cmp-card.bad li .ic{background:rgba(255,255,255,.06);color:var(--txt-3)}
+.cmp-card.good li .ic{background:rgba(99,102,241,.18);color:#C7D2FE}
+.cmp-card.good li{color:#DDE1EC}
+
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.feat{border:1px solid var(--line);border-radius:16px;padding:24px 22px;background:linear-gradient(180deg,#0E131D,#0B0F17);transition:border-color .2s,transform .2s}
+.feat:hover{border-color:rgba(99,102,241,.32);transform:translateY(-2px)}
+.feat .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(99,102,241,.13);border:1px solid rgba(99,102,241,.26);margin-bottom:16px}
+.feat h3{font-size:16.5px;letter-spacing:-.03em}
+.feat p{margin:9px 0 0;font-size:13.6px;line-height:1.72;color:var(--txt-2)}
+.feat .n{font-family:var(--mono);font-size:10px;color:var(--txt-3);float:right;margin-top:2px}
+
+/* ============================================================
+   7. Studio
+   ============================================================ */
+.seg{display:inline-flex;position:relative;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.seg-ind{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);border-radius:9px;background:var(--grad);box-shadow:0 6px 18px -8px rgba(99,102,241,.9);transition:transform .26s cubic-bezier(.4,0,.2,1)}
+.seg[data-mode="free"] .seg-ind{transform:translateX(0)}
+.seg[data-mode="pro"] .seg-ind{transform:translateX(100%)}
+.seg-btn{position:relative;z-index:1;padding:8px 16px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--txt-2);transition:color .2s;min-width:112px}
+.seg-btn[aria-pressed="true"]{color:#fff}
+.studio-top{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:32px 0 18px}
+.studio-hint{margin:0;font-size:12.5px;color:var(--txt-3);display:flex;align-items:center;gap:8px}
+.studio-hint strong{color:#C4B5FD;font-weight:600}
+.studio{display:grid;grid-template-columns:292px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:22px;padding:14px;background:linear-gradient(180deg,rgba(15,19,29,.9),rgba(9,12,18,.9))}
+.rail{display:flex;flex-direction:column;gap:5px;padding:4px}
+.rail-h{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 10px}
+.rail-h span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-3)}
+.stage{display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border-radius:12px;border:1px solid transparent;text-align:left;transition:.18s;width:100%}
+.stage:hover{background:rgba(255,255,255,.035);border-color:var(--line)}
+.stage .n{font-family:var(--mono);font-size:11px;color:var(--txt-3);padding-top:2px;letter-spacing:.04em}
+.stage .b{min-width:0}
+.stage .t{display:block;font-size:13.4px;font-weight:600;letter-spacing:-.02em;color:var(--txt-2)}
+.stage .m{display:block;font-family:var(--mono);font-size:9.5px;color:var(--txt-3);margin-top:3px;letter-spacing:.02em}
+.stage .s{margin-left:auto;font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:5px;color:var(--txt-3);border:1px solid var(--line);opacity:0;transition:.18s;white-space:nowrap}
+.stage:hover .s{opacity:1}
+.stage.on{background:linear-gradient(100deg,rgba(99,102,241,.16),rgba(124,58,237,.06));border-color:rgba(99,102,241,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.stage.on .t{color:#fff}
+.stage.on .n{color:#A5B4FC}
+.stage.on .m{color:#9AA3BC}
+.stage.on .s{opacity:1;color:#C4B5FD;border-color:rgba(139,92,246,.4)}
+.stage.done .m{color:#7EE2B8}
+.stage .lock{margin-left:auto;flex:0 0 auto}
+.rail-note{margin:8px 8px 2px;padding:11px 12px;border:1px dashed rgba(255,255,255,.12);border-radius:11px;font-size:11.5px;line-height:1.6;color:var(--txt-3);background:rgba(255,255,255,.015)}
+.rail-note b{color:#C4B5FD;font-weight:600}
+
+.panel{border:1px solid var(--line);border-radius:16px;background:#0A0E16;padding:0;display:flex;flex-direction:column;min-height:560px;min-width:0}
+.panel-top{padding:18px 20px 0}
+.pending{display:none;margin:14px 20px 0;padding:11px 14px;border-radius:10px;border:1px solid rgba(245,158,11,.28);background:rgba(245,158,11,.08);font-size:12px;color:#F3C169;line-height:1.55}
+.pending.show{display:block}
+.panel-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.pm{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#8B93A8;text-transform:uppercase;margin-bottom:7px}
+.panel-head h3{font-size:20px;letter-spacing:-.035em}
+.panel-head .chip{margin-left:auto;margin-top:4px}
+.panel-desc{margin:10px 0 0;font-size:12.8px;line-height:1.7;color:var(--txt-3);max-width:62ch}
+.bible{margin:16px 20px 0;border:1px solid rgba(99,102,241,.22);border-radius:12px;background:linear-gradient(100deg,rgba(99,102,241,.09),rgba(124,58,237,.03));padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px 18px;align-items:start}
+.bible .h{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#A5B4FC;grid-column:1/-1}
+.bible .kv{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bible .kv i{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-3)}
+.bible .kv b{font-weight:600;font-size:11.8px;color:#DDE1EC;letter-spacing:-.01em;line-height:1.5}
+.panel-body{padding:18px 20px 20px;flex:1;min-width:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.wide{grid-column:1 / -1}
+.fl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-3)}
+.f input,.f select,.f textarea{
+  width:100%;background:#080B12;border:1px solid var(--line);border-radius:9px;padding:10px 11px;
+  color:var(--txt);font:inherit;font-size:13.2px;line-height:1.5;transition:border-color .16s,box-shadow .16s;
+}
+.f textarea{resize:vertical;min-height:88px;font-size:13px;line-height:1.75}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:rgba(99,102,241,.62);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8B93A8 50%),linear-gradient(135deg,#8B93A8 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.panel-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.foot-note{margin:0;font-size:11.5px;color:var(--txt-3);display:flex;align-items:center;gap:8px;line-height:1.5;flex:1 1 220px}
+.foot-note .pulse{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(52,211,153,.14);flex:0 0 auto}
+.foot-btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.foot-btns .btn{height:42px;font-size:12.8px;padding:0 16px;border-radius:10px}
+
+/* live preview */
+.live{margin-top:16px;border:1px dashed rgba(255,255,255,.14);border-radius:12px;padding:13px 14px;background:rgba(255,255,255,.015)}
+.live-h{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);margin-bottom:10px}
+.live-h .d{width:5px;height:5px;border-radius:50%;background:var(--ind);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv{border:1px solid var(--line);border-radius:9px;padding:10px;background:#0B0F18;min-width:0}
+.lv .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--txt-3);text-transform:uppercase;margin-bottom:5px}
+.lv .v{font-size:11.5px;line-height:1.6;color:var(--txt-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lv .v em{color:#C4B5FD;font-style:normal}
+
+/* sequence */
+.seq-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.seq{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#0B0F18;transition:.18s}
+.seq:hover{border-color:rgba(99,102,241,.3);background:rgba(99,102,241,.05)}
+.seq .h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.seq .n{font-family:var(--mono);font-size:9px;color:#8B93A8;letter-spacing:.08em}
+.seq .t{font-size:12.4px;font-weight:650;letter-spacing:-.02em}
+.seq .d{font-size:11.3px;line-height:1.6;color:var(--txt-3)}
+.seq-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+
+/* treatment */
+.acts{display:flex;flex-direction:column;gap:12px}
+.act{border-left:2px solid rgba(99,102,241,.45);padding:2px 0 2px 14px}
+.act h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#A5B4FC;margin-bottom:6px}
+.act p{margin:0;font-size:12.7px;line-height:1.8;color:var(--txt-2)}
+
+/* script */
+.script{border:1px solid var(--line);border-radius:12px;background:#080B12;padding:18px 20px;font-family:var(--mono);font-size:12px;line-height:1.95;color:#C2C8D6;max-height:420px;overflow:auto;white-space:pre-wrap;word-break:keep-all}
+.script .slug{display:block;color:#A5B4FC;letter-spacing:.06em;margin:14px 0 6px;font-size:10.5px;text-transform:uppercase}
+.script .slug:first-child{margin-top:0}
+.script .cue{display:block;color:#fff;margin-top:10px;letter-spacing:.04em}
+.script .par{display:block;color:#8B93A8;padding-left:16px}
+.script .act{display:block;color:#C2C8D6}
+.script .gap{display:block;height:8px}
+.script-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+
+/* versions */
+.versions{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.015)}
+.vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vh h4{font-size:12.5px;letter-spacing:-.01em}
+.vh span{font-size:11.5px;color:var(--txt-3)}
+.vlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.vitem{display:flex;align-items:center;gap:12px;padding:9px 6px;border-radius:8px;font-size:12px;color:var(--txt-2);border-bottom:1px solid rgba(255,255,255,.04)}
+.vitem:last-child{border-bottom:0}
+.vitem .v{font-family:var(--mono);font-size:10.5px;color:#C4B5FD;background:rgba(124,58,237,.14);border:1px solid rgba(139,92,246,.28);border-radius:6px;padding:2px 7px;flex:0 0 auto}
+.vitem .t{font-family:var(--mono);font-size:10px;color:var(--txt-3);flex:0 0 auto}
+.vitem .d{flex:1;min-width:0;font-size:11.5px;color:var(--txt-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vitem .cur{font-family:var(--mono);font-size:9px;color:#7EE2B8;border:1px solid rgba(52,211,153,.3);border-radius:5px;padding:2px 6px;flex:0 0 auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:90;opacity:0;pointer-events:none;transition:.3s;padding:12px 18px;border-radius:12px;border:1px solid rgba(99,102,241,.45);background:rgba(17,21,35,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12.5px;color:#DDE1EC;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ic{width:18px;height:18px;border-radius:50%;background:rgba(52,211,153,.16);color:#7EE2B8;display:grid;place-items:center;font-size:10px;flex:0 0 auto}
+
+/* ============================================================
+   8. Plans
+   ============================================================ */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.plan{position:relative;border:1px solid var(--line);border-radius:20px;padding:28px 26px;background:linear-gradient(180deg,#0E131D,#0A0E16);display:flex;flex-direction:column;min-height:100%}
+.plan.hi{border-color:rgba(99,102,241,.45);background:linear-gradient(180deg,rgba(99,102,241,.12),rgba(124,58,237,.04) 45%,#0A0E16);box-shadow:0 30px 70px -45px rgba(99,102,241,.8)}
+.plan .badge{position:absolute;top:-11px;right:22px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;padding:4px 9px;border-radius:6px;background:var(--grad);color:#fff;box-shadow:0 8px 20px -10px rgba(99,102,241,.9)}
+.plan-h{display:flex;align-items:baseline;gap:10px}
+.plan-h h3{font-size:19px}
+.plan-h span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--txt-3);text-transform:uppercase}
+.plan .p{margin:14px 0 0;display:flex;align-items:baseline;gap:8px}
+.plan .p b{font-size:26px;letter-spacing:-.04em;font-weight:700}
+.plan .p em{font-style:normal;font-size:12px;color:var(--txt-3)}
+.plan .sum{margin:10px 0 0;font-size:12.8px;line-height:1.7;color:var(--txt-2)}
+.plan ul{list-style:none;margin:20px 0 24px;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan li{display:flex;gap:9px;font-size:12.8px;line-height:1.6;color:var(--txt-2)}
+.plan li .ic{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:rgba(99,102,241,.16);color:#C7D2FE;display:grid;place-items:center;font-size:9px;margin-top:2px}
+.plan li.off{color:var(--txt-3)}
+.plan li.off .ic{background:rgba(255,255,255,.05);color:var(--txt-3)}
+.plan .btn{margin-top:auto;width:100%}
+.plan-note{font-size:11px;color:var(--txt-3);margin:12px 0 0;line-height:1.6}
+.table-wrap{margin-top:22px;border:1px solid var(--line);border-radius:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.cmp-table{width:100%;min-width:380px;border-collapse:collapse;font-size:12.8px}
+table.cmp-table th,table.cmp-table td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.055)}
+table.cmp-table thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);background:rgba(255,255,255,.025);font-weight:500}
+table.cmp-table thead th:nth-child(2),table.cmp-table thead th:nth-child(3),table.cmp-table td:nth-child(2),table.cmp-table td:nth-child(3){text-align:center;width:120px}
+table.cmp-table td{color:var(--txt-2)}
+table.cmp-table td:first-child{color:var(--txt);font-weight:500}
+table.cmp-table tr:last-child td{border-bottom:0}
+table.cmp-table .yes{color:#7EE2B8}
+table.cmp-table .no{color:var(--txt-3)}
+table.cmp-table tr.hi-row td{background:rgba(99,102,241,.05)}
+
+/* ============================================================
+   9. Contact
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:48px;align-items:start;margin-top:34px}
+.facts{display:flex;flex-direction:column;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.fact{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);flex:0 0 74px;padding-top:3px}
+.fact .v{font-size:12.8px;line-height:1.65;color:var(--txt-2)}
+.fact .v b{color:var(--txt);font-weight:600}
+.form-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0F131D,#0A0E16);padding:26px}
+.form-card .fh{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.form-card .fh h3{font-size:16px}
+.form-card .fh .chip{margin-left:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:11.3px;line-height:1.62;color:var(--txt-3);margin-top:2px}
+.consent input{width:15px;height:15px;margin-top:2px;accent-color:#6366F1;flex:0 0 auto}
+.consent a{color:#A5B4FC;text-decoration:underline;text-underline-offset:2px}
+.form-grid .btn{grid-column:1/-1;width:100%;margin-top:4px}
+.form-status{margin:12px 0 0;font-size:12px;line-height:1.6;display:none}
+.form-status.err{display:block;color:#FCA5A5}
+.form-status.err a{color:#FCA5A5;text-decoration:underline}
+.receipt{display:none;text-align:center;padding:26px 6px 10px}
+.receipt.show{display:block}
+.receipt .ic{width:52px;height:52px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);color:#7EE2B8}
+.receipt h4{font-size:17px}
+.receipt p{font-size:12.8px;color:var(--txt-2);line-height:1.7;margin:10px auto 0;max-width:38ch}
+.receipt .no{display:inline-flex;gap:10px;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--txt-3);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:rgba(255,255,255,.03)}
+.receipt .no b{color:#C4B5FD;font-weight:500}
+
+/* ============================================================
+   10. Footer / mobile CTA
+   ============================================================ */
+footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10,16,.6)}
+.f-grid{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+.f-brand{max-width:340px}
+.f-brand .brand{margin-bottom:12px}
+.f-brand p{margin:0;font-size:12px;line-height:1.7;color:var(--txt-3)}
+.f-links{display:flex;flex-wrap:wrap;gap:10px 26px}
+.f-links a{font-size:12.5px;color:var(--txt-2)}
+.f-links a:hover{color:#fff}
+.f-biz{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.05);font-size:11px;line-height:1.8;color:var(--txt-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+.mobile-cta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(9,11,17,.4),rgba(9,11,17,.96) 40%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.mobile-cta .btn{width:100%}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .live-h .d{animation:none}
+}
+
+/* ============================================================
+   11. Responsive
+   ============================================================ */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero{padding-top:64px}
+  .diff-grid{grid-template-columns:1fr;gap:30px}
+  .studio{grid-template-columns:1fr}
+  .rail{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail-h{display:none}
+  .rail-note{flex:0 0 260px;margin:0}
+  .stage{flex:0 0 210px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .stage .s{opacity:1}
+  .feats{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:34px}
+}
+@media (max-width:880px){
+  .nav-links{display:none}
+  .nav-in{gap:14px}
+  .nav-cta{margin-left:auto}
+  .cmp{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .live-grid{grid-template-columns:1fr}
+  .seq-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:16px 10px}
+  .sec{padding:70px 0}
+  .bible-float{left:8px;bottom:-52px}
+}
+@media (max-width:640px){
+  .container{padding:0 18px}
+  .nav-in{padding:0 18px;height:60px}
+  .hero{padding-top:48px}
+  .hero-actions .btn{flex:1 1 auto}
+  .hero-stats{margin-top:34px}
+  .app-body{grid-template-columns:1fr}
+  .app-rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .app-rail .r{flex:0 0 auto}
+  .app-doc{min-height:0;padding:14px 14px 20px}
+  .fields{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .panel{min-height:0}
+  .panel-foot{flex-direction:column;align-items:stretch}
+  .foot-btns{width:100%;flex-direction:column}
+  .foot-btns .btn{width:100%;flex:1 1 auto}
+  .mobile-cta{display:block}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:30px}
+  .versions{padding:14px}
+  .vitem .d{font-size:11px}
+  .plan{padding:24px 20px}
+  table.cmp-table{font-size:12px}
+  table.cmp-table th,table.cmp-table td{padding:11px 12px}
+  table.cmp-table thead th:nth-child(2),table.cmp-table thead th:nth-child(3),table.cmp-table td:nth-child(2),table.cmp-table td:nth-child(3){width:64px}
+}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}.stage .s{opacity:1}</style></noscript>
+</head>
+<body>
+<!-- Netlify Forms 등록용 정적 폼 (화면에 표시되지 않음). 실제 전송은 아래 스크립트가 같은 필드명으로 POST합니다. -->
+<form name="iyagi-inquiry" method="POST" data-netlify="true" hidden aria-hidden="true">
+  <input type="hidden" name="form-name" value="iyagi-inquiry">
+  <input type="text" name="성함">
+  <input type="text" name="회사·소속">
+  <input type="text" name="연락처">
+  <input type="text" name="이메일">
+  <input type="text" name="관심 분야">
+  <textarea name="문의 내용"></textarea>
+  <input type="text" name="접수 시각">
+</form>
+<div class="wrap">
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="AI작가 이야기 홈으로">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+        <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#mg)"/>
+        <path d="M16 7.2l4.6 9.2-4.6 8.4-4.6-8.4 4.6-9.2z" fill="#fff" opacity=".96"/>
+        <circle cx="16" cy="16.4" r="1.7" fill="#4F46E5"/>
+      </svg>
+      <span>
+        <b>AI작가 이야기</b>
+        <span class="sub">TAKEONE</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 섹션">
+      <a href="#diff">핵심 차별화</a>
+      <a href="#studio">5단계 스튜디오</a>
+      <a href="#plans">플랜 비교</a>
+      <a href="#contact">사전체험 문의</a>
+    </nav>
+    <a class="nav-cta" href="https://baseai.co.kr" target="_blank" rel="noopener noreferrer">
+      <b>테이크원</b><span>baseai.co.kr ↗</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><span class="tag">AI WRITER</span>장편 창작을 위한 집필 플랫폼</span>
+        <h1>100쪽을 넘겨도,<br><span class="grad">설정은 무너지지 않습니다.</span></h1>
+        <p class="lead">일반 생성형 AI는 회차가 쌓일수록 인물의 말투와 복선을 잃습니다. ‘이야기’는 설정 바이블을 기준값으로 고정하고, 기획부터 시나리오까지 5단계로 집필합니다. 장편의 호흡을 끝까지 유지하는 것이 이 도구의 설계 목적입니다.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#studio">5단계 스튜디오 체험
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn ghost" href="#contact">사전체험 문의</a>
+        </div>
+        <p class="hero-note">무료는 <b>03 시퀀스</b>를 제외한 4단계, 프로는 5단계 전체 <i></i> 설정 바이블 고정 <i></i> 단계별 버전 보존</p>
+        <div class="hero-stats">
+          <div><div class="k">01–05</div><div class="v">집필 파이프라인</div></div>
+          <div><div class="k">고정</div><div class="v">설정 바이블</div></div>
+          <div><div class="k">보존</div><div class="v">단계별 버전</div></div>
+          <div><div class="k">4 · 5</div><div class="v">무료 · 프로 단계</div></div>
+        </div>
+      </div>
+
+      <div class="app" aria-hidden="true">
+        <div class="app-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="app-title">이야기 스튜디오</span>
+          <span class="chip pro">PRO</span>
+        </div>
+        <div class="app-body">
+          <div class="app-rail">
+            <div class="r"><span class="n">01</span>아이디어 기획<span class="c">✓</span></div>
+            <div class="r"><span class="n">02</span>시놉시스<span class="c">✓</span></div>
+            <div class="r"><span class="n">03</span>시퀀스<span class="c">✓</span></div>
+            <div class="r"><span class="n">04</span>트리트먼트<span class="c">✓</span></div>
+            <div class="r on"><span class="n">05</span>시나리오</div>
+          </div>
+          <div class="app-doc">
+            <div class="doc-meta"><span>SCENE 12</span><b>INT. 영사실 — 새벽</b></div>
+            <div class="doc-line w4 dim"></div>
+            <div class="doc-line w2 dim"></div>
+            <div class="doc-gap"></div>
+            <div class="doc-line cue"></div>
+            <div class="doc-line w3"></div>
+            <div class="doc-line w1"></div>
+            <div class="doc-gap"></div>
+            <div class="doc-line w2 dim"></div>
+            <div class="doc-gap"></div>
+            <div class="doc-line cue"></div>
+            <div class="doc-line w3"></div>
+            <div class="doc-line w2"></div>
+            <div class="doc-foot"><span class="af-ar">01 v2 수정 →</span><span>02–05 재생성</span><b>v1 보존</b></div>
+          </div>
+        </div>
+        <div class="bible-float">
+          <span class="lk">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="#A5B4FC" stroke-width="1.4"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7" stroke="#A5B4FC" stroke-width="1.4"/></svg>
+          </span>
+          <span>
+            <span class="t1">설정 바이블 고정</span>
+            <span class="t2">인물 4 · 복선 7 추적 중</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="sprocket" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ===================== DIFFERENTIATION ===================== -->
+<section class="sec" id="diff">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="dot"></span>핵심 차별화</p>
+      <h2>장편에서 무너지는 것은<br>문장이 아니라 <span class="grad">설정</span>입니다</h2>
+      <p class="lead">생성형 AI의 실패는 문체에서 오지 않습니다. 20화를 넘기면 인물의 목소리가 달라지고, 60화에서 심어 둔 복선이 회수되지 않으며, 100쪽을 넘기면 장면이 요약으로 뭉개집니다. 원인은 모델의 성능이 아니라 <b style="color:#DDE1EC;font-weight:600">구조</b>입니다.</p>
+    </div>
+
+    <div class="diff-grid">
+      <div class="chart-card rv">
+        <div class="cap">
+          <span class="t">설정 일관성 · 장편 진행</span>
+          <span class="legend"><span class="g"><i></i>일반 생성형 AI</span><span class="b"><i></i>이야기</span></span>
+        </div>
+        <svg viewBox="0 0 560 292" role="img" aria-label="장편 분량이 늘어날수록 일반 생성형 AI의 설정 일관성은 떨어지고, 이야기는 일정하게 유지된다는 개념도">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6366F1" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="cl" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#A78BFA"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+            <line x1="56" y1="60" x2="540" y2="60"/>
+            <line x1="56" y1="120" x2="540" y2="120"/>
+            <line x1="56" y1="180" x2="540" y2="180"/>
+            <line x1="56" y1="240" x2="540" y2="240"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#6E7689">
+            <text x="20" y="63">100</text><text x="26" y="123">70</text><text x="26" y="183">40</text><text x="32" y="243">0</text>
+            <text x="56" y="266">10쪽</text><text x="176" y="266">40쪽</text><text x="296" y="266">70쪽</text><text x="416" y="266">100쪽</text>
+            <text x="470" y="286">분량</text>
+          </g>
+          <path d="M70 104 L130 112 L190 140 L250 132 L310 168 L370 190 L430 205 L470 214 L520 224 L520 240 L70 240 Z" fill="url(#cg)" opacity=".55"/>
+          <polyline points="70,104 130,112 190,140 250,132 310,168 370,190 430,205 470,214 520,224" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+          <polyline points="70,104 130,98 190,104 250,96 310,102 370,98 430,104 470,100 520,102" fill="none" stroke="url(#cl)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="520" cy="102" r="4" fill="#A78BFA"/>
+          <circle cx="520" cy="224" r="4" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6"/>
+          <g font-family="Pretendard, sans-serif" font-size="10">
+            <rect x="352" y="228" width="150" height="24" rx="6" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.09)"/>
+            <text x="364" y="244" fill="#8B93A8">복선 회수 누락 · 요약화</text>
+            <rect x="392" y="66" width="118" height="24" rx="6" fill="rgba(99,102,241,.14)" stroke="rgba(99,102,241,.3)"/>
+            <text x="404" y="82" fill="#C4B5FD">설정 유지</text>
+          </g>
+        </svg>
+        <p class="chart-foot">개념도 — 장편 분량에 따른 설정 일관성의 설계 목표. 실측 데이터가 아닙니다.</p>
+      </div>
+
+      <div class="rv">
+        <div class="cmp">
+          <div class="cmp-card bad">
+            <h4>일반 생성형 AI</h4>
+            <ul>
+              <li><span class="ic">✕</span>회차가 쌓일수록 인물의 말투와 관계가 흔들린다</li>
+              <li><span class="ic">✕</span>복선을 심은 위치와 회수 시점을 기억하지 못한다</li>
+              <li><span class="ic">✕</span>100쪽 이후 장면이 요약문으로 대체된다</li>
+              <li><span class="ic">✕</span>이전 단계를 고치면 이후 작업을 처음부터 다시 써야 한다</li>
+            </ul>
+          </div>
+          <div class="cmp-card good">
+            <h4>AI 작가 이야기</h4>
+            <ul>
+              <li><span class="ic">✓</span>인물·세계관·톤을 설정 바이블로 고정하고 매 단계 참조한다</li>
+              <li><span class="ic">✓</span>복선을 바이블에 등록해 회수 시점까지 추적한다</li>
+              <li><span class="ic">✓</span>5단계로 분량과 장면 수를 통제한다</li>
+              <li><span class="ic">✓</span>완료된 단계도 수정하고, 이후 단계만 다시 생성한다 (이전 버전 보존)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feats">
+      <div class="feat rv">
+        <span class="n">01</span>
+        <div class="ic">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8.5" rx="2.2" stroke="#A5B4FC" stroke-width="1.5"/><path d="M7 8.5V6.4a3 3 0 016 0v2.1" stroke="#A5B4FC" stroke-width="1.5"/><circle cx="10" cy="12.8" r="1.1" fill="#A5B4FC"/></svg>
+        </div>
+        <h3>설정 바이블 고정</h3>
+        <p>인물·세계관·톤·복선을 한 곳에서 관리합니다. 바이블에 확정된 값은 모든 단계가 참조하며, 변경은 바이블에서만 일어납니다.</p>
+      </div>
+      <div class="feat rv">
+        <span class="n">02</span>
+        <div class="ic">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9" stroke="#A5B4FC" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.2" cy="14.5" r="1.6" fill="#A5B4FC"/></svg>
+        </div>
+        <h3>5단계 집필 구조</h3>
+        <p>기획 · 시놉시스 · 시퀀스 · 트리트먼트 · 시나리오. 단계마다 저장하고, 다음 단계는 앞 단계의 결과를 입력으로 받아 이어집니다.</p>
+      </div>
+      <div class="feat rv">
+        <span class="n">03</span>
+        <div class="ic">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 15.5V6.8c0-.4.3-.7.7-.6l4.6 1.6M12 15.5V6.8c0-.4.3-.7.7-.6l2.6.9" stroke="#A5B4FC" stroke-width="1.5" stroke-linecap="round"/><path d="M14.8 10.6l2.3 2.3-5.2 5.2-2.6.3.3-2.6 5.2-5.2z" stroke="#A5B4FC" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>수정과 버전 보존</h3>
+        <p>완료된 단계도 다시 열 수 있습니다. 수정을 저장하면 이후 단계만 재생성되고, 이전 결과는 버전으로 남습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STUDIO ===================== -->
+<section class="sec" id="studio" style="padding-top:36px">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="dot"></span>5단계 스튜디오 · 인터랙티브 데모</p>
+      <h2>직접 눌러 보는 <span class="grad">5단계 스튜디오</span></h2>
+      <p class="lead">데모는 실제 제품의 흐름을 그대로 따릅니다. <b style="color:#DDE1EC;font-weight:600">01 아이디어 기획</b>에서 장르나 인물을 바꾸면 02~05 미리보기가 즉시 갱신되고, <b style="color:#DDE1EC;font-weight:600">[수정 저장 및 이후 단계 동기화]</b>를 누르면 이후 단계만 다시 생성되며 이전 버전이 보존됩니다.</p>
+    </div>
+
+    <div class="studio-top rv">
+      <div class="seg" data-mode="pro" id="segStudio" role="group" aria-label="플랜 모드 선택">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button class="seg-btn" data-mode="free" aria-pressed="false">무료 · 4단계</button>
+        <button class="seg-btn" data-mode="pro" aria-pressed="true">프로 · 5단계</button>
+      </div>
+      <p class="studio-hint" id="modeHint">프로 모드 — <strong>03 시퀀스</strong> 카드를 포함한 5단계 전체가 열려 있습니다.</p>
+    </div>
+
+    <div class="studio rv" id="studioApp">
+      <aside class="rail" id="rail" aria-label="집필 단계"></aside>
+      <div class="panel" id="panel"></div>
+    </div>
+
+    <div class="versions rv" id="versions"></div>
+  </div>
+</section>
+
+<!-- ===================== PLANS ===================== -->
+<section class="sec" id="plans" style="padding-top:30px">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="dot"></span>플랜 비교</p>
+      <h2>무료는 4단계, 프로는 <span class="grad">5단계</span></h2>
+      <p class="lead">무료 모드는 03 시퀀스를 제외한 4단계로 기획과 초고를 완성합니다. 프로 모드는 시퀀스 설계와 버전 보존을 포함한 5단계 전체를 엽니다. 같은 프로젝트를 두 모드로 오가며 확인해 보세요.</p>
+    </div>
+
+    <div class="studio-top rv">
+      <div class="seg" data-mode="pro" id="segPlans" role="group" aria-label="플랜 모드 선택">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button class="seg-btn" data-mode="free" aria-pressed="false">무료 · 4단계</button>
+        <button class="seg-btn" data-mode="pro" aria-pressed="true">프로 · 5단계</button>
+      </div>
+    </div>
+
+    <div class="plans">
+      <div class="plan rv" id="planFree">
+        <div class="plan-h"><h3>무료</h3><span>Free</span></div>
+        <p class="p"><b>0원</b><em>사전체험 기간 무료</em></p>
+        <p class="sum">기획과 초고를 끝까지. 시퀀스 설계 없이 핵심 4단계로 작품 한 편을 완성합니다.</p>
+        <ul>
+          <li><span class="ic">✓</span>01 아이디어 기획</li>
+          <li><span class="ic">✓</span>02 시놉시스</li>
+          <li class="off"><span class="ic">–</span>03 시퀀스 — 프로 전용</li>
+          <li><span class="ic">✓</span>04 트리트먼트</li>
+          <li><span class="ic">✓</span>05 시나리오(대본)</li>
+          <li><span class="ic">✓</span>설정 바이블 · 작품 1개</li>
+          <li><span class="ic">✓</span>이전 단계 수정 · 이후 단계 동기화</li>
+        </ul>
+        <a class="btn ghost" href="#contact">무료로 사전체험 신청</a>
+      </div>
+
+      <div class="plan hi rv" id="planPro">
+        <span class="badge">RECOMMENDED</span>
+        <div class="plan-h"><h3>프로</h3><span>Pro</span></div>
+        <p class="p"><b>사전체험 문의</b><em>도입 상담 시 안내</em></p>
+        <p class="sum">장편 집필의 전체 구조. 시퀀스 설계와 버전 보존까지 포함한 5단계 풀 스튜디오.</p>
+        <ul>
+          <li><span class="ic">✓</span>무료의 4단계 전체</li>
+          <li><span class="ic">✓</span><b style="color:#DDE1EC">03 시퀀스</b> — 8~12 시퀀스 카드 설계</li>
+          <li><span class="ic">✓</span>설정 바이블 · 다중 작품</li>
+          <li><span class="ic">✓</span>수정 저장 · 이후 단계 동기화</li>
+          <li><span class="ic">✓</span>단계별 버전 보존 (v1, v2 …)</li>
+          <li><span class="ic">✓</span>시나리오 대본 내보내기</li>
+          <li><span class="ic">✓</span>우선 지원 · 도입 교육</li>
+        </ul>
+        <a class="btn primary" href="#contact">사전체험 신청</a>
+      </div>
+    </div>
+
+    <div class="table-wrap rv">
+      <table class="cmp-table">
+        <thead>
+          <tr><th>기능</th><th>무료</th><th>프로</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi-row"><td>집필 단계</td><td>4단계</td><td>5단계</td></tr>
+          <tr><td>03 시퀀스 설계</td><td class="no">—</td><td class="yes">포함</td></tr>
+          <tr><td>설정 바이블</td><td>작품 1개</td><td>다중 작품</td></tr>
+          <tr><td>이전 단계 수정</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>이후 단계 동기화</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>버전 보존</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>시나리오 대본 내보내기</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>도입 교육 · 우선 지원</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="plan-note">요금 정책은 사전체험 기간에 확정해 안내드립니다. 제작사·기획개발팀 단위 도입은 별도 상담으로 진행합니다.</p>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="sec" id="contact" style="padding-top:30px">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="dot"></span>사전체험 문의</p>
+      <h2>작품으로 <span class="grad">확인해 보세요</span></h2>
+      <p class="lead">제작사·기획개발팀·작가 대상 사전체험을 접수합니다. 회사명과 관심 분야를 남겨 주시면 담당자가 회신드립니다.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="rv">
+        <p style="margin:0;font-size:13px;line-height:1.8;color:var(--txt-2)">사전체험은 실제 집필 중인 작품 한 편으로 진행합니다. 기획 단계 작품이면 로그라인과 인물 설정만 있으면 되고, 집필 중인 작품이면 이미 쓴 대본을 올려 이어서 작업할 수 있습니다.</p>
+        <div class="facts">
+          <div class="fact"><span class="k">접수 대상</span><span class="v">영화·드라마 <b>제작사</b>, 기획개발팀, <b>전업 작가</b></span></div>
+          <div class="fact"><span class="k">진행 방식</span><span class="v">신청 → 15분 온라인 브리핑 → 작품 1편 설정 → <b>2주 사전체험</b></span></div>
+          <div class="fact"><span class="k">회신</span><span class="v">영업일 기준 <b>2일 이내</b> 담당자 회신</span></div>
+          <div class="fact"><span class="k">운영</span><span class="v">㈜테이크원 · AI 작가 ‘이야기’</span></div>
+        </div>
+      </div>
+
+      <div class="form-card rv">
+        <div class="fh">
+          <h3>문의 접수</h3>
+          <span class="chip">2일 이내 회신</span>
+        </div>
+
+        <form class="form-grid" id="inquiryForm" novalidate>
+          <label class="f"><span class="fl">성함 *</span><input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required></label>
+          <label class="f"><span class="fl">회사 · 소속</span><input type="text" id="org" name="org" autocomplete="organization" placeholder="○○필름 / 기획개발팀"></label>
+          <label class="f"><span class="fl">연락처 *</span><input type="tel" id="contactValue" name="contactValue" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></label>
+          <label class="f"><span class="fl">이메일</span><input type="email" id="email" name="email" autocomplete="email" placeholder="name@company.com"></label>
+          <label class="f wide"><span class="fl">관심 분야</span>
+            <select id="interest" name="interest">
+              <option>사전체험 신청 (개인 작가)</option>
+              <option>사전체험 신청 (제작사 · 팀)</option>
+              <option>도입 상담 · 견적</option>
+              <option>공동 제작 · IP 협업</option>
+              <option>기타 문의</option>
+            </select>
+          </label>
+          <label class="f wide"><span class="fl">문의 내용 *</span><textarea id="message" name="message" rows="4" placeholder="작품명, 장르, 현재 진행 단계와 확인하고 싶은 내용을 적어 주세요." required></textarea></label>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span>문의 응대를 위해 성함·연락처·이메일을 수집하며, 응대 완료 후 6개월 보관 뒤 파기합니다. 수집·이용에 동의합니다. (필수)</span>
+          </label>
+
+          <button class="btn primary" type="submit" id="submitBtn">문의 보내기</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="receipt" id="receipt" role="status" aria-live="polite">
+          <div class="ic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7EE2B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h4>문의가 접수되었습니다</h4>
+          <p>담당자가 영업일 기준 2일 이내에 회신드립니다. 접수 내용은 ㈜테이크원(<b>chopd79@takeone.ai.kr</b>)으로 전달되었습니다.</p>
+          <span class="no">접수번호 <b id="receiptNo">—</b> · <span id="receiptTime">—</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="brand" href="#top" aria-label="AI작가 이야기">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#mg)"/>
+            <path d="M16 7.2l4.6 9.2-4.6 8.4-4.6-8.4 4.6-9.2z" fill="#fff" opacity=".96"/>
+            <circle cx="16" cy="16.4" r="1.7" fill="#4F46E5"/>
+          </svg>
+          <span><b>AI작가 이야기</b><span class="sub">TAKEONE</span></span>
+        </a>
+        <p>장편 창작을 위한 AI 작가 플랫폼.<br>설정 바이블을 고정하고, 기획부터 시나리오까지 5단계로 집필합니다.</p>
+      </div>
+      <div class="f-links">
+        <a href="https://baseai.co.kr" target="_blank" rel="noopener noreferrer">테이크원 홈페이지 ↗</a>
+        <a href="https://iyagi.baseai.co.kr" target="_blank" rel="noopener noreferrer">이야기 웹앱 ↗</a>
+        <a href="#diff">핵심 차별화</a>
+        <a href="#studio">5단계 스튜디오</a>
+        <a href="#plans">플랜 비교</a>
+        <a href="#contact">사전체험 문의</a>
+      </div>
+    </div>
+    <div class="f-biz">
+      <span>㈜테이크원</span>
+      <span>대표 강석주</span>
+      <span>사업자등록번호 569-86-04057</span>
+      <span>경기도 남양주시 별내중앙로 34, 502-D02호</span>
+      <span>문의 chopd79@takeone.ai.kr</span>
+      <span>© 2026 TAKEONE. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /wrap -->
+
+<div class="mobile-cta">
+  <a class="btn primary" href="#contact">사전체험 문의</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="ic">✓</span><span id="toastText">저장되었습니다</span>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     Sample project data
+     ============================================================ */
+  var GENRES = {
+    '휴먼 드라마': {
+      logline: '폐관을 앞둔 단관 극장의 주인 {P}가, 30년 전 미상영 필름 한 통을 발견하면서 마지막 상영을 준비한다.',
+      syn2: '필름 복원 작업은 기록과 {P}의 기억을 끊임없이 충돌시킨다. {A}는 {P}가 무엇을 감추고 있는지 의심하기 시작한다.',
+      cue: 7,
+      gist: '상실을 인정하는 방식에 대한 이야기',
+      seq: [
+        ['개점','폐관 통보를 받은 {P}가 마지막 상영을 준비하며 극장의 일상을 다시 연다.'],
+        ['필름','창고에서 30년 전 미상영 필름이 발견되고, {A}가 복원을 맡는다.'],
+        ['균열','필름 속 목소리가 잃어버린 사람의 것과 겹치며 {FLAW}가 드러난다.'],
+        ['추적','{P}는 배급사와 옛 관객을 찾아다니며 필름의 출처를 캔다.'],
+        ['거절','{A}가 복원 중단을 선언하고 두 사람의 신뢰가 갈라진다.'],
+        ['재개','관객들이 자발적으로 모여 마지막 상영을 준비하는 공동 작업이 시작된다.'],
+        ['상영','상영 당일, 필름의 마지막 장면에서 진실이 드러난다.'],
+        ['소등','{P}는 극장을 닫고 남은 사람들과 다음 장면을 시작한다.']
+      ],
+      treat: [
+        ['1막 — 개점','{SET}. {P}는 폐관 통보서를 받고도 상영 시간표를 고친다. {FLAW}가 그의 일상을 규정하고 있다는 사실이 첫 장면에서 드러난다.'],
+        ['2막 — 필름','발견된 필름은 {P}와 {A}를 하나의 작업으로 묶는다. 복원이 진행될수록 기억과 기록이 어긋나고, {A}는 {P}를 신뢰하지 않기 시작한다.'],
+        ['3막 — 소등','마지막 상영에서 두 사람은 각자의 방식으로 잃어버린 것을 인정한다. 극장은 닫히지만 관계는 남는다.']
+      ],
+      script:
+'INT. 극장 상영관 — 밤\n' +
+'빈 좌석 마흔 개. 스크린에는 아직 아무것도 걸리지 않았다.\n' +
+'{P}가 영사실 계단을 내려온다. 손에 폐관 통보서가 들려 있다.\n' +
+'{P}\n' +
+'(낮게)\n' +
+'오늘로 서른두 해야.\n' +
+'{A}가 문가에 서 있다. 팔에 필름 통을 끼고.\n' +
+'{A}\n' +
+'이거, 창고 맨 안쪽에 있었어. 라벨이 없어.\n' +
+'{P}는 통을 받아 든다. 뚜껑 틈으로 먼지가 떨어진다.\n' +
+'\n' +
+'INT. 영사실 — 새벽\n' +
+'필름이 돌아간다. 화면에 {SET}의 골목이 흑백으로 흐른다.\n' +
+'{P}\n' +
+'(모니터를 보며)\n' +
+'여기. 이 목소리.\n' +
+'{A}\n' +
+'아무것도 안 들려요.\n' +
+'{P}\n' +
+'아니. 들려.'
+    },
+    '범죄 스릴러': {
+      logline: '{SET}에서 살인을 목격한 {P}가, 사건을 덮으려는 조직과 수사 사이에서 자신이 본 것을 증명해야 한다.',
+      syn2: '수사는 {A}가 넘긴 기록에서 시작되지만, 제보자의 죽음 이후 {P}는 쫓기는 쪽이 된다. 신뢰는 매번 시험받는다.',
+      cue: 9,
+      gist: '증언의 대가에 대한 이야기',
+      seq: [
+        ['사건','{SET}에서 벌어진 살인을 {P}가 목격한다.'],
+        ['신고','신고 과정에서 진술이 의심받고 사건은 축소된다.'],
+        ['추적','{A}가 사건 기록을 넘기며 두 사람은 자금 흐름을 쫓는다.'],
+        ['배신','내부 제보자가 죽고 {P}의 신원이 조직에 노출된다.'],
+        ['압박','{FLAW}가 판단을 흐리고 {P}는 협상이라는 함정에 들어간다.'],
+        ['반격','증거를 확보하기 위해 {P}와 {A}가 위험을 나눠 맡는다.'],
+        ['대치','조직의 핵심 인물과 마주 앉아 거래와 고발 사이에서 선택한다.'],
+        ['정리','진실은 세상에 나오지만 대가는 남는다.']
+      ],
+      treat: [
+        ['1막 — 사건','{SET}. {P}는 평범한 하루에 목격자가 된다. 축소 수사는 그를 고립시키고, {FLAW}가 첫 판단을 흐린다.'],
+        ['2막 — 추적','{A}와 손잡은 수사는 조직의 자금 흐름을 따라간다. 제보자의 죽음 이후 {P}는 쫓기는 쪽이 되고, 신뢰는 매번 시험받는다.'],
+        ['3막 — 대치','고발을 택한 {P}는 증거를 공개한다. 그러나 {FLAW}가 만든 대가가 마지막에 청구된다.']
+      ],
+      script:
+'EXT. 부두 창고 — 새벽 3시\n' +
+'컨테이너 사이로 물이 떨어진다. {P}는 차 안에서 숨을 죽인다.\n' +
+'굴착기 불빛. 두 남자가 바닥을 파고 있다.\n' +
+'{P}\n' +
+'(혼잣말)\n' +
+'번호판. 저 번호판.\n' +
+'{A}가 조수석에 타며 문을 닫는다.\n' +
+'{A}\n' +
+'찍었어?\n' +
+'{P}\n' +
+'찍었어. 근데 이걸 어디에 갖다 대야 하는지를 모르겠어.\n' +
+'\n' +
+'INT. 조사실 — 오후\n' +
+'탁자 위에 증거 봉투. {A}가 장갑을 낀 채 사진을 펼친다.\n' +
+'{A}\n' +
+'이 사람이 마지막으로 통화한 상대가 너야.\n' +
+'{P}\n' +
+'그럼 나는 이제, 이 사건의 일부야.'
+    },
+    'SF 미스터리': {
+      logline: '{SET}에서 매일 같은 12분이 반복된다는 사실을 알아챈 {P}가, 기록을 남기는 {A}와 함께 반복의 원인을 찾는다.',
+      syn2: '실험은 반복의 경계를 좁히고, 동시에 누군가 이 12분을 관찰하고 있음을 드러낸다. {A}의 로그와 {P}의 기억은 서로 다르게 남는다.',
+      cue: 6,
+      gist: '기록과 기억이 어긋날 때의 이야기',
+      seq: [
+        ['반복','{P}가 같은 12분을 다시 산다.'],
+        ['기록','{A}가 남긴 로그가 반복마다 달라져 있다는 것을 발견한다.'],
+        ['규칙','두 사람은 경계와 예외 조건을 실험으로 좁힌다.'],
+        ['침입','반복 밖에서 온 신호가 시스템에 개입한다.'],
+        ['분열','{FLAW}가 반복을 붙잡으려 하고 {A}는 탈출을 택한다.'],
+        ['교차','반복이 깨지며 기억이 서로 다르게 남는다.'],
+        ['선택','{P}는 남을 것과 잃을 것을 계산한다.'],
+        ['종료','반복이 끝나고 남은 기록이 새로운 사실을 말한다.']
+      ],
+      treat: [
+        ['1막 — 12분','{SET}. {P}는 익숙함을 의심하지 않다가, 같은 낙하물이 세 번째 떨어지는 순간 규칙을 의심한다.'],
+        ['2막 — 실험','{A}의 로그와 {P}의 기억이 어긋난다. 실험은 반복의 경계를 밝히고, 누군가 관찰하고 있음을 드러낸다.'],
+        ['3막 — 종료','반복의 종료를 택한 {P}. 남겨진 기록은 {FLAW}가 무엇을 붙잡고 있었는지 증명한다.']
+      ],
+      script:
+'INT. 관제실 — 반복 41회차\n' +
+'모니터에 같은 시각이 걸려 있다. 04:12.\n' +
+'{P}가 벽시계를 본다. 초침이 12분을 가리키고 멈춘다.\n' +
+'{P}\n' +
+'오늘은, 아까보다 3초 빨라.\n' +
+'{A}가 로그를 넘긴다. 같은 문장이 스물한 번 반복되어 있다.\n' +
+'{A}\n' +
+'내 기록엔 네가 없어. 처음부터.\n' +
+'\n' +
+'EXT. 옥상 — 반복 42회차\n' +
+'바람이 같은 방향으로 분다. {P}가 난간에 손을 얹는다.\n' +
+'{P}\n' +
+'이번엔, 끝까지 가 볼게.\n' +
+'{A}\n' +
+'끝이 있긴 해?'
+    },
+    '시대극': {
+      logline: '{SET}에서 몰락한 가문의 장남 {P}가, 가문의 기록을 지키려는 {A}와 함께 사라진 문장(文帳)을 찾는다.',
+      syn2: '추적은 장부와 사람을 따라간다. 협박이 가족에게 닿으면서 {FLAW}가 결정을 미루게 하고, {A}는 혼자 움직인다.',
+      cue: 8,
+      gist: '기록을 남기는 사람들의 이야기',
+      seq: [
+        ['몰락','{P}의 집안이 재산을 잃고 소문이 거리로 퍼진다.'],
+        ['유물','{A}가 사라진 문장의 일부를 들고 온다.'],
+        ['추적','두 사람은 옛 장부와 증인을 찾아 권력의 회계를 밝힌다.'],
+        ['협박','기록을 없애려는 세력이 {P}의 가족을 압박한다.'],
+        ['결단','{FLAW}가 선택을 흔들고 {P}는 가문의 이름을 건다.'],
+        ['연대','상인과 하인과 서생이 각자의 이유로 기록을 지킨다.'],
+        ['공개','문장이 공개되고 권력의 계산이 드러난다.'],
+        ['유배','이긴 자와 잃은 자가 뒤바뀐 채 시대가 넘어간다.']
+      ],
+      treat: [
+        ['1막 — 몰락','{SET}. {P}의 집안이 무너지고 남은 것은 문서 더미와 이름뿐이다. {A}가 가져온 문장 한 장이 사건의 시작이 된다.'],
+        ['2막 — 추적','추적은 장부와 사람을 따라간다. 협박이 가족에게 닿으면서 {FLAW}가 결정을 미루게 한다.'],
+        ['3막 — 공개','기록은 세상에 나오지만 시대는 {P}를 편들지 않는다. 남은 것은 {A}가 필사한 사본 한 권이다.']
+      ],
+      script:
+'INT. 서재 — 밤\n' +
+'촛불. 책장이 비어 있고 바닥에 문서가 흩어져 있다.\n' +
+'{P}가 장부를 펼친다. 먹이 번진 숫자.\n' +
+'{P}\n' +
+'이 숫자는 곡식이 아니야. 사람이야.\n' +
+'{A}가 문을 닫고 낮게 말한다.\n' +
+'{A}\n' +
+'그 말을 밖에서 하면, 이 집엔 아무도 남지 않습니다.\n' +
+'\n' +
+'EXT. 저잣거리 — 새벽\n' +
+'비가 내린다. {P}가 문장을 품에 넣고 사람들 사이를 지난다.\n' +
+'{A}\n' +
+'(뒤에서)\n' +
+'한 장만 남겨 두시오. 한 장이면 됩니다.'
+    },
+    '로맨스': {
+      logline: '{SET}에서 10년 만에 다시 만난 {P}와 {A}가, 각자의 약속을 지키면서도 서로를 놓지 못하는 사흘을 보낸다.',
+      syn2: '지난날의 약속은 두 사람이 다르게 기억하고 있다. 사흘의 동행은 가까워지지만 {FLAW}가 만든 거리는 다시 벌어진다.',
+      cue: 5,
+      gist: '선택의 형태가 관계를 바꾸는 이야기',
+      seq: [
+        ['재회','{P}와 {A}가 {SET}에서 우연히 마주친다.'],
+        ['오해','지난날의 약속이 서로 다르게 기억되어 있음이 드러난다.'],
+        ['동행','피치 못할 일로 사흘을 함께 보내게 된다.'],
+        ['균열','{FLAW}가 두 사람 사이를 다시 벌린다.'],
+        ['고백','늦은 밤, 각자의 사정이 말해진다.'],
+        ['유예','남은 시간 동안 아무것도 정하지 않기로 한다.'],
+        ['선택','약속과 마음이 충돌하는 순간 각자 다른 쪽을 택한다.'],
+        ['이별','헤어지지만 다음 만남의 가능성만 남긴다.']
+      ],
+      treat: [
+        ['1막 — 재회','{SET}. 재회는 우연처럼 보이지만 두 사람 모두 준비된 얼굴을 하고 있다. 지난날의 약속은 서로 다르게 기억되어 있다.'],
+        ['2막 — 사흘','동행은 대화를 가까이 데려가고, {FLAW}가 만든 거리는 다시 벌어진다.'],
+        ['3막 — 선택','두 사람은 서로를 위해 다른 것을 택한다. 그 선택이 관계의 형태를 바꾼다.']
+      ],
+      script:
+'EXT. 정류장 — 밤\n' +
+'막차가 떠난 뒤. 비가 막 그쳤다.\n' +
+'{P}가 우산을 접는다. {A}는 차표를 손에 쥐고 있다.\n' +
+'{A}\n' +
+'다음 차는 한 시간 뒤야.\n' +
+'{P}\n' +
+'그 한 시간이면, 말할 수 있는 건 다 말해야겠네.\n' +
+'{A}가 웃는다. 처음으로.\n' +
+'\n' +
+'INT. 편의점 앞 — 새벽\n' +
+'형광등 아래 두 사람이 나란히 앉아 있다.\n' +
+'{A}\n' +
+'그때 내가 한 말, 기억해?\n' +
+'{P}\n' +
+'기억해. 다르게.'
+    }
+  };
+
+  var DEFAULTS = {
+    title: '마지막 상영',
+    genre: '휴먼 드라마',
+    logline: '폐관을 앞둔 단관 극장의 주인 정우가, 30년 전 미상영 필름 한 통을 발견하면서 마지막 상영을 준비한다.',
+    protag: '정우',
+    partner: '미래',
+    flaw: '잃어버린 시간을 되돌리려는 집착',
+    setting: '1990년대 말, 항구 도시의 노후 단관 극장',
+    tone: '절제된 정조 · 35mm 질감 · 대사 위주의 롱테이크'
+  };
+
+  var FIELD_LABELS = {
+    title:'작품명', genre:'장르', logline:'로그라인', protag:'주인공',
+    partner:'상대역', flaw:'결점·욕망', setting:'배경', tone:'톤'
+  };
+
+  var STAGES = [
+    {n:1, key:'plan',  name:'아이디어 기획', pro:false},
+    {n:2, key:'syn',   name:'시놉시스',     pro:false},
+    {n:3, key:'seq',   name:'시퀀스',       pro:true},
+    {n:4, key:'treat', name:'트리트먼트',   pro:false},
+    {n:5, key:'script',name:'시나리오 (대본)', pro:false}
+  ];
+
+  var state = {
+    mode: 'pro',
+    stage: 1,
+    version: 1,
+    saved: null,
+    draft: null,
+    dirty: false,
+    versions: []
+  };
+
+  function $(s, r){ return (r||document).querySelector(s); }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function nowLabel(){
+    var d = new Date();
+    var h = String(d.getHours()).padStart(2,'0');
+    var m = String(d.getMinutes()).padStart(2,'0');
+    return h + ':' + m;
+  }
+  /* Korean particle helpers (받침 여부에 따라 조사 선택) */
+  function hasB(w){
+    if (!w) return false;
+    var c = w.charCodeAt(w.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 > 0;
+  }
+  function josa(w, withB, without){ return w + (hasB(w) ? withB : without); }
+  function fixParticles(s, d){
+    [d.protag, d.partner].filter(Boolean).forEach(function(n){
+      var b = hasB(n);
+      s = s.split(n + '가').join(n + (b ? '이' : '가'))
+           .split(n + '는').join(n + (b ? '은' : '는'))
+           .split(n + '를').join(n + (b ? '을' : '를'))
+           .split(n + '와').join(n + (b ? '과' : '와'));
+    });
+    return s;
+  }
+  function fill(str, d){
+    var map = { P: d.protag || '주인공', A: d.partner || '상대역', SET: d.setting || '배경', FLAW: d.flaw || '결점' };
+    var s = String(str).replace(/\{(P|A|SET|FLAW)\}([가는를와과이은을])/g, function(_, k, p){
+      return withParticle(map[k] || '', p);
+    });
+    s = s
+      .replace(/\{P\}/g, map.P)
+      .replace(/\{A\}/g, map.A)
+      .replace(/\{SET\}/g, map.SET)
+      .replace(/\{FLAW\}/g, map.FLAW);
+    return fixParticles(s, d);
+  }
+  function withParticle(word, p){
+    var b = hasB(word);
+    if (p === '가' || p === '이') return word + (b ? '이' : '가');
+    if (p === '는' || p === '은') return word + (b ? '은' : '는');
+    if (p === '를' || p === '을') return word + (b ? '을' : '를');
+    if (p === '와' || p === '과') return word + (b ? '과' : '와');
+    return word + p;
+  }
+  function T(str){ return fill(str, state.draft); }
+  function G(){ return GENRES[state.draft.genre] || GENRES['휴먼 드라마']; }
+
+  function buildSynopsis(d){
+    var g = GENRES[d.genre] || GENRES['휴먼 드라마'];
+    var setting = josa(d.setting, '을', '를');
+    var flavor = josa(d.flaw, '을', '를');
+    var p1 = '《' + d.title + '》' + (hasB(d.title) ? '은' : '는') + ' ' + setting + ' 배경으로 한 ' + d.genre + '이다. ' + josa(d.protag,'은','는') + ' ' + flavor + ' 안고 살아가며, 사건은 그가 익숙한 질서를 의심하는 순간 시작된다.';
+    var p2 = d.partner + '의 등장은 ' + josa(d.protag,'에게','에게') + ' 협력자이자 거울이다. ' + fill(g.syn2, d);
+    var p3 = '이야기는 ' + josa(d.protag,'이','가') + ' ' + josa(d.flaw,'을','를') + ' 인정하는 순간 수습된다. 결말은 사건의 해결이 아니라 인물의 선택으로 남고, ' + d.tone.split('·')[0].trim() + '의 톤이 마지막까지 유지된다.';
+    return p1 + '\n\n' + p2 + '\n\n' + p3;
+  }
+
+  /* ============================================================
+     Mode
+     ============================================================ */
+  function setMode(mode){
+    state.mode = mode;
+    document.querySelectorAll('.seg').forEach(function(seg){
+      seg.setAttribute('data-mode', mode);
+    });
+    document.querySelectorAll('.seg-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
+    });
+    var hint = $('#modeHint');
+    if (hint){
+      hint.innerHTML = mode === 'pro'
+        ? '프로 모드 — <strong>03 시퀀스</strong> 카드를 포함한 5단계 전체가 열려 있습니다.'
+        : '무료 모드 — <strong>03 시퀀스</strong>가 제외된 4단계입니다. 02 시놉시스 다음이 04 트리트먼트로 이어집니다.';
+    }
+    if (mode === 'free' && state.stage === 3) state.stage = 4;
+
+    var pf = $('#planFree'), pp = $('#planPro');
+    if (pf && pp){
+      var freeOn = mode === 'free';
+      pf.style.borderColor = freeOn ? 'rgba(99,102,241,.45)' : '';
+      pf.style.boxShadow = freeOn ? '0 30px 70px -45px rgba(99,102,241,.65)' : '';
+      pp.style.borderColor = freeOn ? '' : 'rgba(99,102,241,.45)';
+    }
+    renderRail(); renderPanel(); renderVersions();
+  }
+
+  function visibleStages(){
+    return STAGES.filter(function(s){ return state.mode === 'pro' || !s.pro; });
+  }
+
+  /* ============================================================
+     Rail
+     ============================================================ */
+  function renderRail(){
+    var rail = $('#rail');
+    var vs = visibleStages();
+    var html = '<div class="rail-h"><span>집필 단계</span><span>' + vs.length + ' / 5</span></div>';
+    vs.forEach(function(s){
+      var on = state.stage === s.n;
+      var done = s.n < 5;
+      var meta = done
+        ? (state.dirty ? '수정됨 · 저장 대기' : '완료 · v' + state.version)
+        : '작업 중';
+      html += '<button class="stage' + (on ? ' on' : '') + (done ? ' done' : '') + '" data-stage="' + s.n + '" aria-pressed="' + on + '">' +
+        '<span class="n">' + String(s.n).padStart(2,'0') + '</span>' +
+        '<span class="b"><span class="t">' + s.name + '</span><span class="m">' + meta + '</span></span>' +
+        '<span class="s">' + (done ? '수정' : '작성') + '</span>' +
+      '</button>';
+    });
+    if (state.mode === 'free'){
+      var seqIdx = vs.map(function(s){return s.n;}).indexOf(2);
+      html += '<div class="rail-note"><b>03 시퀀스</b>는 프로 전용입니다. 무료 모드에서는 02 시놉시스 다음이 04 트리트먼트로 이어집니다.</div>';
+    } else {
+      html += '<div class="rail-note">완료된 단계도 눌러서 <b>바로 수정</b>할 수 있습니다. 이전 버전은 저장 시 보존됩니다.</div>';
+    }
+    rail.innerHTML = html;
+    rail.querySelectorAll('.stage').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.stage = parseInt(btn.getAttribute('data-stage'), 10);
+        renderRail(); renderPanel();
+      });
+    });
+  }
+
+  /* ============================================================
+     Panel
+     ============================================================ */
+  function renderPanel(){
+    var p = $('#panel');
+    var st = STAGES.filter(function(s){ return s.n === state.stage; })[0];
+    if (!st) st = STAGES[0];
+    var head = '<div class="panel-top">' +
+      '<div class="panel-head">' +
+        '<div><span class="pm">STAGE ' + String(st.n).padStart(2,'0') + ' · ' + (st.pro ? 'PRO' : 'FREE + PRO') + '</span>' +
+        '<h3>' + st.name + '</h3></div>' +
+        '<span class="chip ' + (st.n < 5 ? 'ok' : 'warn') + '">' + (st.n < 5 ? '완료 · 수정 가능' : '작업 중') + '</span>' +
+      '</div>' +
+      '<p class="panel-desc">' + descFor(st.n) + '</p>' +
+    '</div>' +
+    '<div class="pending' + (state.dirty ? ' show' : '') + '" id="pendingBar">설정이 바뀌었습니다. 02~05 미리보기에 반영되어 있습니다 — [수정 저장 및 이후 단계 동기화]로 확정하세요.</div>' +
+    bibleHTML();
+
+    var body = '<div class="panel-body">' + bodyFor(st.n) + '</div>';
+
+    var foot = '<div class="panel-foot">' +
+      '<p class="foot-note"><span class="pulse"></span>' +
+        (state.dirty ? '저장 대기 — v' + state.version + '을 기준으로 이후 단계가 재생성됩니다.' : '현재 v' + state.version + ' 기준입니다. 01·02는 언제든 다시 열 수 있습니다.') +
+      '</p>' +
+      '<div class="foot-btns">' +
+        '<button class="btn ghost' + (state.dirty ? '' : '') + '" id="revertBtn"' + (state.dirty ? '' : ' disabled') + '>되돌리기</button>' +
+        '<button class="btn primary" id="syncBtn">수정 저장 및 이후 단계 동기화</button>' +
+      '</div>' +
+    '</div>';
+
+    p.innerHTML = head + body + foot;
+
+    // field wiring
+    p.querySelectorAll('[data-k]').forEach(function(el){
+      el.value = state.draft[el.getAttribute('data-k')] || '';
+      el.addEventListener('input', onFieldInput);
+      el.addEventListener('change', onFieldInput);
+    });
+    var syn = p.querySelector('#synField');
+    if (syn){
+      syn.value = state.draft.synopsis || '';
+      syn.addEventListener('input', function(){
+        state.draft.synopsis = syn.value;
+        markDirty();
+        renderLive();
+      });
+    }
+    var rb = p.querySelector('#revertBtn');
+    if (rb) rb.addEventListener('click', revert);
+    var sb = p.querySelector('#syncBtn');
+    if (sb) sb.addEventListener('click', sync);
+    var goPro = p.querySelector('#goPro');
+    if (goPro) goPro.addEventListener('click', function(){ setMode('pro'); });
+
+    renderLive();
+  }
+
+  function descFor(n){
+    switch(n){
+      case 1: return '장르·로그라인·인물의 기준값을 정합니다. 여기서 확정된 값이 설정 바이블로 고정되어 이후 단계가 참조합니다.';
+      case 2: return '로그라인과 인물 설정을 3문단 시놉시스로 확장합니다. 문장을 직접 고쳐도 이후 단계는 바이블을 기준으로 재생성됩니다.';
+      case 3: return '시놉시스를 8개 시퀀스로 나눠 장면의 기능과 전환점을 설계합니다. 프로 모드 전용 단계입니다.';
+      case 4: return '시퀀스를 1·2·3막의 서술로 확장합니다. 인물의 변화와 복선 회수 지점을 막별로 배치합니다.';
+      default: return '트리트먼트를 씬 단위 대본으로 전환합니다. 지문·대사·전환을 실제 촬영 가능한 형태로 출력합니다.';
+    }
+  }
+
+  function bibleHTML(){
+    var d = state.draft;
+    var g = G();
+    return '<div class="bible">' +
+      '<span class="h"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="#A5B4FC" stroke-width="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7" stroke="#A5B4FC" stroke-width="1.5"/></svg>설정 바이블 · 고정</span>' +
+      '<span class="kv"><i>인물</i><b>' + esc(d.protag) + ' / ' + esc(d.partner) + '</b></span>' +
+      '<span class="kv"><i>세계관</i><b>' + esc(d.setting) + '</b></span>' +
+      '<span class="kv"><i>톤</i><b>' + esc(d.tone) + '</b></span>' +
+      '<span class="kv"><i>복선</i><b>' + g.cue + '개 추적</b></span>' +
+    '</div>';
+  }
+
+  function bodyFor(n){
+    var d = state.draft, g = G();
+    if (n === 1){
+      var opts = Object.keys(GENRES).map(function(k){
+        return '<option' + (k === d.genre ? ' selected' : '') + '>' + esc(k) + '</option>';
+      }).join('');
+      return '<div class="fields">' +
+        '<label class="f"><span class="fl">작품명</span><input type="text" data-k="title" value="' + esc(d.title) + '"></label>' +
+        '<label class="f"><span class="fl">장르</span><select data-k="genre">' + opts + '</select></label>' +
+        '<label class="f wide"><span class="fl">로그라인</span><textarea data-k="logline" rows="2">' + esc(d.logline) + '</textarea></label>' +
+        '<label class="f"><span class="fl">주인공</span><input type="text" data-k="protag" value="' + esc(d.protag) + '"></label>' +
+        '<label class="f"><span class="fl">상대역</span><input type="text" data-k="partner" value="' + esc(d.partner) + '"></label>' +
+        '<label class="f wide"><span class="fl">주인공의 결점 · 욕망</span><input type="text" data-k="flaw" value="' + esc(d.flaw) + '"></label>' +
+        '<label class="f"><span class="fl">배경 (시대 · 공간)</span><input type="text" data-k="setting" value="' + esc(d.setting) + '"></label>' +
+        '<label class="f"><span class="fl">톤</span><input type="text" data-k="tone" value="' + esc(d.tone) + '"></label>' +
+      '</div>' + liveHTML();
+    }
+    if (n === 2){
+      return '<label class="f"><span class="fl">시놉시스 (수정 가능)</span>' +
+        '<textarea id="synField" rows="9" style="min-height:210px;font-size:13.2px;line-height:1.85">' + esc(d.synopsis || '') + '</textarea></label>' +
+        '<p style="margin:10px 0 0;font-size:11.5px;color:var(--txt-3);line-height:1.6">01의 값이 바뀌면 이 문단은 바이블을 기준으로 다시 생성됩니다. 직접 고친 문장은 저장 시점의 버전에 남습니다.</p>' +
+        liveHTML();
+    }
+    if (n === 3){
+      var cards = g.seq.map(function(s, i){
+        return '<div class="seq"><div class="h"><span class="n">SEQ ' + String(i+1).padStart(2,'0') + '</span><span class="t">' + esc(s[0]) + '</span></div>' +
+          '<div class="d">' + esc(T(s[1])) + '</div></div>';
+      }).join('');
+      return '<div class="seq-meta"><span class="chip">8 시퀀스</span><span class="chip">4막 구조</span><span class="chip pro">PRO</span>' +
+        (state.dirty ? '<span class="chip warn">동기화 대기</span>' : '') + '</div>' +
+        '<div class="seq-grid">' + cards + '</div>';
+    }
+    if (n === 4){
+      var acts = g.treat.map(function(a){
+        return '<div class="act"><h4>' + esc(a[0]) + '</h4><p>' + esc(T(a[1])) + '</p></div>';
+      }).join('');
+      return '<div class="script-meta"><span class="chip">A4 12–14매</span><span class="chip">장면 32개</span>' +
+        (state.mode === 'free' ? '<span class="chip">시퀀스 없이 02 → 04 연결</span>' : '') +
+        (state.dirty ? '<span class="chip warn">동기화 대기</span>' : '') + '</div>' +
+        '<div class="acts">' + acts + '</div>';
+    }
+    var lines = T(g.script).split('\n');
+    var cues = [state.draft.protag, state.draft.partner];
+    var out = lines.map(function(line){
+      var l = line.trim();
+      if (!l) return '<span class="gap"></span>';
+      if (/^(INT|EXT)\./.test(l)) return '<span class="slug">' + esc(l) + '</span>';
+      if (cues.indexOf(l) >= 0) return '<span class="cue">' + esc(l) + '</span>';
+      if (l.charAt(0) === '(') return '<span class="par">' + esc(l) + '</span>';
+      return '<span class="act">' + esc(l) + '</span>';
+    }).join('');
+    return '<div class="script-meta"><span class="chip">예상 95–110매</span><span class="chip">' + (state.mode === 'pro' ? '시퀀스 기반' : '4단계 기준') + '</span>' +
+      (state.dirty ? '<span class="chip warn">동기화 대기</span>' : '') + '</div>' +
+      '<pre class="script">' + out + '</pre>';
+  }
+
+  function liveHTML(){
+    return '<div class="live" id="liveWrap">' +
+      '<div class="live-h"><span class="d"></span>이후 단계 미리보기 · 실시간</div>' +
+      '<div class="live-grid" id="liveGrid"></div>' +
+    '</div>';
+  }
+
+  function renderLive(){
+    var grid = $('#liveGrid');
+    if (!grid) return;
+    var d = state.draft, g = GENRES[d.genre] || GENRES['휴먼 드라마'];
+    var syn = (d.synopsis || buildSynopsis(d)).split('\n')[0];
+    var sc = T(g.script).split('\n').filter(function(x){ return x.trim(); });
+    var scene = sc.slice(0, 3).join(' / ');
+    var mid = state.mode === 'pro'
+      ? '<div class="k">03 시퀀스</div><div class="v">' + esc(g.seq[0][0] + ' — ' + T(g.seq[0][1])) + ' <em>' + esc(g.seq[1][0] + ' — ' + T(g.seq[1][1])) + '</em></div>'
+      : '<div class="k">04 트리트먼트</div><div class="v">' + esc(T(g.treat[0][1])) + '</div>';
+    grid.innerHTML =
+      '<div class="lv"><div class="k">02 시놉시스</div><div class="v">' + esc(syn) + '</div></div>' +
+      '<div class="lv">' + mid + '</div>' +
+      '<div class="lv"><div class="k">05 시나리오</div><div class="v">' + esc(scene) + '</div></div>';
+  }
+
+  /* ============================================================
+     Edit / sync
+     ============================================================ */
+  function onFieldInput(e){
+    var k = e.target.getAttribute('data-k');
+    var v = e.target.value;
+    if (k === 'genre'){
+      state.draft.genre = v;
+      state.draft.logline = fill(GENRES[v].logline, state.draft);
+      state.draft.synopsis = buildSynopsis(state.draft);
+      var lg = $('#panel').querySelector('[data-k="logline"]');
+      if (lg) lg.value = state.draft.logline;
+      var sf = $('#synField');
+      if (sf) sf.value = state.draft.synopsis;
+    } else {
+      state.draft[k] = v;
+      if (k !== 'synopsis') state.draft.synopsis = buildSynopsis(state.draft);
+    }
+    markDirty();
+    renderLive();
+    var b = $('.bible');
+    if (b) b.outerHTML = bibleHTML();
+    var note = $('.foot-note');
+    if (note) note.innerHTML = '<span class="pulse"></span>저장 대기 — v' + state.version + '을 기준으로 이후 단계가 재생성됩니다.';
+    var rb = $('#revertBtn');
+    if (rb) rb.disabled = false;
+  }
+
+  function markDirty(){
+    if (state.dirty) return;
+    state.dirty = true;
+    var pb = $('#pendingBar');
+    if (pb) pb.classList.add('show');
+    renderRail();
+  }
+
+  function revert(){
+    state.draft = JSON.parse(JSON.stringify(state.saved));
+    state.dirty = false;
+    renderRail(); renderPanel();
+    toast('수정을 되돌렸습니다 · v' + state.version + ' 기준');
+  }
+
+  function changedLabels(a, b){
+    var out = [];
+    Object.keys(FIELD_LABELS).forEach(function(k){
+      if (a[k] !== b[k]) out.push(FIELD_LABELS[k]);
+    });
+    return out;
+  }
+
+  function sync(){
+    var changed = changedLabels(state.saved, state.draft);
+    var before = state.version;
+    state.saved = JSON.parse(JSON.stringify(state.draft));
+    state.version = state.version + 1;
+    state.dirty = false;
+    var label = changed.length
+      ? changed.join(' · ') + ' 수정 → 이후 02–05 재생성'
+      : '변경 없음 → v' + state.version + ' 기준으로 재생성';
+    state.versions.unshift({
+      v: state.version,
+      time: nowLabel(),
+      label: label
+    });
+    renderRail(); renderPanel(); renderVersions();
+    toast('v' + state.version + ' 저장 · 이후 단계 재생성 완료 · v' + before + ' 보존');
+  }
+
+  function renderVersions(){
+    var box = $('#versions');
+    if (!box) return;
+    var rows = state.versions.map(function(v, i){
+      return '<li class="vitem"><span class="v">v' + v.v + '</span><span class="t">' + v.time + '</span>' +
+        '<span class="d">' + esc(v.label) + '</span>' +
+        (i === 0 ? '<span class="cur">현재</span>' : '') + '</li>';
+    }).join('');
+    box.innerHTML = '<div class="vh"><h4>버전 기록</h4><span>이전 버전은 삭제되지 않고 보존됩니다 · 모드: ' + (state.mode === 'pro' ? '프로 5단계' : '무료 4단계') + '</span></div>' +
+      '<ul class="vlist">' + rows + '</ul>';
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    $('#toastText').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 4200);
+  }
+
+  /* ============================================================
+     문의 수신: Google Apps Script 웹앱(릴레이) → 담당자 두 메일로 전달
+     주 수신 chopd79@takeone.ai.kr / 공동 수신 takeone@takeone.ai.kr
+     릴레이 코드: 저장소 relay/Code.gs (Google Apps Script "테이크원 문의 수신 릴레이")
+     ============================================================ */
+  var RELAY_URL = 'https://script.google.com/macros/s/AKfycby6co1QbmaiRHcuW1ICZZ1AQD6mw_hfJB8qnRGDr9u9RaWsYP43lfksHCDZwjAx6wjQxg/exec';
+  var SITE_NAME = 'AI작가 이야기';
+  var form = $('#inquiryForm');
+  var statusEl = $('#formStatus');
+  var submitBtn = $('#submitBtn');
+
+  function setStatus(msg, isErr){
+    statusEl.className = 'form-status' + (msg ? ' err' : '');
+    statusEl.innerHTML = msg;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    setStatus('');
+    var name = $('#name').value.trim();
+    var org = $('#org').value.trim();
+    var contact = $('#contactValue').value.trim();
+    var email = $('#email').value.trim();
+    var interest = $('#interest').value;
+    var message = $('#message').value.trim();
+    var consent = $('#consent').checked;
+
+    if (!name){ fail('성함을 입력해 주세요.'); $('#name').focus(); return; }
+    if (!contact && !email){ fail('연락처 또는 이메일 중 하나를 입력해 주세요.'); $('#contactValue').focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fail('이메일 형식을 확인해 주세요.'); $('#email').focus(); return; }
+    if (!message){ fail('문의 내용을 입력해 주세요.'); $('#message').focus(); return; }
+    if (!consent){ fail('개인정보 수집·이용에 동의해 주세요.'); $('#consent').focus(); return; }
+
+    var payload = {
+      'site': SITE_NAME,
+      '성함': name,
+      '회사·소속': org || '-',
+      '연락처': contact || '-',
+      '이메일': email || '-',
+      '관심 분야': interest,
+      '문의 내용': message,
+      '접수 시각': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
+    };
+    var encoded = Object.keys(payload).map(function(k){
+      return encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]);
+    }).join('&');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '전송 중…';
+
+    /* 릴레이 URL이 아직 설정되지 않은 사본이면 바로 메일 보내기로 안내합니다(무응답 방지). */
+    if (RELAY_URL.indexOf('https://script.google.com/macros/s/AKfycby6co1QbmaiRHcuW1ICZZ1AQD6mw_hfJB8qnRGDr9u9RaWsYP43lfksHCDZwjAx6wjQxg/exec') >= 0 || !/^https?:/.test(RELAY_URL)) {
+      fail('전송이 완료되지 않았습니다. 잠시 후 다시 시도하시거나 아래 메일로 직접 보내 주세요.');
+      return;
+    }
+
+    fetch(RELAY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: encoded
+    })
+    .then(function(r){
+      /* Netlify Forms는 정상 접수 시 303으로 페이지를 돌려줍니다(자동 추적). 2xx면 접수 성공입니다. */
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.status;
+    })
+    .then(function(data){
+      if (typeof data === 'number'){
+        var d = new Date();
+        var no = String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') +
+                 '-' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '-' +
+                 String(Math.floor(Math.random()*90)+10);
+        $('#receiptNo').textContent = no;
+        $('#receiptTime').textContent = d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+        form.style.display = 'none';
+        $('#receipt').classList.add('show');
+        $('#receipt').scrollIntoView({ behavior:'smooth', block:'center' });
+      } else {
+        fail('전송이 완료되지 않았습니다. 잠시 후 다시 시도하시거나 아래 메일로 직접 보내 주세요.');
+      }
+    })
+    .catch(function(){
+      fail('네트워크 연결로 전송하지 못했습니다. 아래 메일로 직접 보내 주세요.');
+    })
+    .then(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = '문의 보내기';
+    });
+  });
+
+  function fail(msgText){
+    var name = $('#name').value.trim();
+    var org = $('#org').value.trim();
+    var contact = $('#contactValue').value.trim();
+    var interest = $('#interest').value;
+    var message = $('#message').value.trim();
+    var mail = 'mailto:chopd79@takeone.ai.kr?cc=takeone@takeone.ai.kr&subject=' +
+      encodeURIComponent('[AI작가 이야기] 사전체험·도입 문의') + '&body=' +
+      encodeURIComponent('성함: ' + name + '\n소속: ' + org + '\n연락처: ' + contact + '\n관심 분야: ' + interest + '\n\n' + message);
+    statusEl.className = 'form-status err';
+    statusEl.innerHTML = esc(msgText) + ' <a href="' + mail + '">chopd79@takeone.ai.kr로 메일 보내기</a>';
+    submitBtn.disabled = false;
+    submitBtn.textContent = '문의 보내기';
+  }
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  state.saved = JSON.parse(JSON.stringify(DEFAULTS));
+  state.saved.synopsis = buildSynopsis(state.saved);
+  state.draft = JSON.parse(JSON.stringify(state.saved));
+  state.versions = [{
+    v: 1,
+    time: (function(){ var d = new Date(Date.now() - 6*60000); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); })(),
+    label: '초기 생성 — 01 아이디어 기획에서 5단계 전체 생성'
+  }];
+
+  document.querySelectorAll('.seg-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+  });
+
+  setMode('pro');
+  renderVersions();
+
+  // reveal
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
