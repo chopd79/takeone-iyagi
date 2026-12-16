@@ -1570,7 +1570,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
     submitBtn.textContent = '전송 중…';
 
     /* 릴레이 URL이 아직 설정되지 않은 사본이면 바로 메일 보내기로 안내합니다(무응답 방지). */
-    if (RELAY_URL.indexOf('https://script.google.com/macros/s/AKfycby6co1QbmaiRHcuW1ICZZ1AQD6mw_hfJB8qnRGDr9u9RaWsYP43lfksHCDZwjAx6wjQxg/exec') >= 0 || !/^https?:/.test(RELAY_URL)) {
+    if (!/^https?:\/\/[^\s]+$/.test(RELAY_URL)) {
       fail('전송이 완료되지 않았습니다. 잠시 후 다시 시도하시거나 아래 메일로 직접 보내 주세요.');
       return;
     }
