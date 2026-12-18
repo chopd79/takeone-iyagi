@@ -238,9 +238,20 @@
     return (c - 0xAC00) % 28 > 0;
   }
   function josa(w, withB, without){ return w + (hasB(w) ? withB : without); }
+  function withParticle(word, p){
+    var b = hasB(word);
+    if (p === '가' || p === '이') return word + (b ? '이' : '가');
+    if (p === '는' || p === '은') return word + (b ? '은' : '는');
+    if (p === '를' || p === '을') return word + (b ? '을' : '를');
+    if (p === '와' || p === '과') return word + (b ? '과' : '와');
+    return word + p;
+  }
   function fillT(str, d){
     var map = { P: d.protag || '주인공', A: d.partner || '상대역', SET: d.setting || '배경', FLAW: d.flaw || '결점' };
     var s = String(str);
+    s = s.replace(/\{(P|A|SET|FLAW)\}([가는를와과이은을])/g, function(_, k, p){
+      return withParticle(map[k] || '', p);
+    });
     [d.protag, d.partner].filter(Boolean).forEach(function(n){
       s = s.split(n + '가').join(josa(n,'이','가'))
            .split(n + '는').join(josa(n,'은','는'))
@@ -600,6 +611,7 @@
     refs.forEach(function(r){
       (r.sentences || []).forEach(function(s){
         if (s.length < 22 || isListy(s) || /^#/.test(s)) return;
+        if (/[\"{}\[\]<>]|\\/.test(s) || /^[-*•\d]/.test(s)) return;
         if (tooClose(s, d.logline) || tooClose(s, d.setting)) return;
         var hit = 0;
         kws.slice(0, 8).forEach(function(k){ if (s.indexOf(k) >= 0) hit++; });
@@ -664,19 +676,25 @@
       ['그때 일, 아직 기억해?', '기억해. 조금 다르게.'],
       ['이걸 끝내면 우리한테 뭐가 남을까.', '적어도 기록은 남아.'],
       ['네가 왜 그걸 아직 갖고 있는지 모르겠어.', '버릴 수가 없었어.'],
-      ['여기서 멈추면, 다 없던 일이 돼.', '없던 일이 되게 두지는 않을 거야.']
+      ['여기서 멈추면, 다 없던 일이 돼.', '없던 일이 되게 두지는 않을 거야.'],
+      ['이 목소리를 네가 어떻게 알아?', '내가 알던 사람 목소리야.'],
+      ['끝나면 여기 남을 거야?', '남아야 할 이유가 있으면.']
     ],
     '범죄 스릴러': [
       ['이걸 어디에 갖다 대야 하는지 모르겠어.', '그게 네가 살아 있는 이유야.'],
       ['증언은 한 번만 바뀌면 끝이야.', '그럼 바꾸지 마.'],
       ['누가 봤어?', '나 하나면 충분해.'],
-      ['이 선을 넘으면 돌아올 자리가 없어.', '돌아올 생각은 없어.']
+      ['이 선을 넘으면 돌아올 자리가 없어.', '돌아올 생각은 없어.'],
+      ['자료를 믿어, 아니면 나를 믿어?', '지금은 자료를 믿어.'],
+      ['이 사건, 누가 이기게 만들었지?', '우리가 진 쪽이지.']
     ],
     'SF 미스터리': [
       ['오늘은 아까보다 3초 빨라.', '기록에도 그렇게 남아 있어.'],
       ['네 기억과 내 로그가 달라.', '둘 중 하나는 틀린 거야.'],
       ['이 12분을 누가 보고 있는 거지?', '우리가 보고 있는 걸 수도 있어.'],
-      ['끝내면 넌 남지 못해.', '남는 건 기록이면 돼.']
+      ['끝내면 넌 남지 못해.', '남는 건 기록이면 돼.'],
+      ['이 기록을 누가 처음 남겼지?', '우리 둘 중 하나야.'],
+      ['또 같은 12분이야?', '아니. 이번엔 네가 먼저 말했어.']
     ]
   };
   function pickKw(ctx, i){
@@ -895,9 +913,9 @@
     base.forEach(function(chunk){
       var lines = chunk.split('\n');
       var head = lines.shift();
-      o.push(sceneNo + '. ' + head);
+      o.push(sceneNo + '. ' + fillT(head, d));
       o.push('');
-      o.push(lines.join('\n').trim());
+      o.push(fillT(lines.join('\n').trim(), d));
       o.push('');
       sceneNo++;
     });
@@ -918,7 +936,7 @@
       if (i === 4 && ctx.quotes[0]){
         o.push('벽에 붙은 메모 한 장. "' + ctx.quotes[0].text.slice(0, 40) + '"라고 적혀 있다.');
       } else if (i === 3 && ctx.kw.length){
-        o.push('책상 위에 ' + ctx.kw[0] + '이(가) 놓여 있다. 손때가 묻어 있다.');
+        o.push('책상 위에 ' + josa(ctx.kw[0], '이', '가') + ' 놓여 있다. 손때가 묻어 있다.');
       }
       o.push('');
       o.push(first);
@@ -1421,7 +1439,7 @@
     if (docName){
       pathHtml = '<span class="docpath">' + (state.doc.folder === OUTBOX ? 'outbox' : 'middle box') + '/' + esc(docName) + '</span>';
     } else {
-      pathHtml = '<span class="docpath sup">middle box/' + st.slug + '_v??_' + stampFile() + '.md · 미생성</span>';
+      pathHtml = '<span class="docpath sup">middle box/' + pad2(st.n) + '_' + st.slug + '_v??_' + stampFile() + '.md · 미생성</span>';
     }
     var stat = '';
     if (docName){
