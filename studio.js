@@ -510,18 +510,16 @@
     var j = null;
     if (/^\s*[\[{]/.test(t)){ try { j = JSON.parse(t); } catch(e){ j = null; } }
     if (j){
-      var walk = function(v, depth){
-        if (depth > 4 || v == null) return;
-        if (typeof v === 'string'){ if (v.length <= 40) explicit.kw.push(v.replace(/[."]/g,'')); return; }
-        if (Array.isArray(v)){ v.forEach(function(x){ walk(x, depth+1); }); return; }
+      var walkK = function(v){
+        if (v == null) return;
+        if (Array.isArray(v)){ v.forEach(function(x){ if (typeof x === 'string' && x.length <= 24) explicit.kw.push(x.replace(/[."]/g,'')); }); return; }
         if (typeof v === 'object'){
           Object.keys(v).forEach(function(k2){
-            if (/키워드|keyword/i.test(k2) && Array.isArray(v[k2])){ v[k2].forEach(function(x){ if (typeof x === 'string') explicit.kw.push(x); }); return; }
-            walk(v[k2], depth+1);
+            if (/키워드|keyword|tag/i.test(k2)) walkK(v[k2]);
           });
         }
       };
-      walk(j, 0);
+      walkK(j);
     }
     var sentences = (t.match(/[^.!?。\n]{12,160}[.!?。]?/g) || [])
       .map(function(s){ return s.replace(/\s+/g,' ').trim(); })
@@ -583,12 +581,19 @@
   function isListy(s){
     return (s.match(/[,、·]/g) || []).length >= 3 || /키워드\s*[:：]/.test(s) || /^[-*•\d]/.test(s);
   }
+  function grams(s){
+    var t = norm(s), g = {};
+    for (var i = 0; i < t.length - 1; i++) g[t.slice(i, i + 2)] = 1;
+    return Object.keys(g);
+  }
   function tooClose(s, base){
     var a = norm(s), b = norm(base);
     if (!a || !b) return false;
     if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return true;
-    var head = b.slice(0, 18);
-    return head.length >= 10 && a.indexOf(head) >= 0;
+    var ga = grams(s), gb = grams(base), hit = 0;
+    if (!ga.length || !gb.length) return false;
+    gb.forEach(function(k){ if (a.indexOf(k) >= 0) hit++; });
+    return hit / Math.min(ga.length, gb.length) > 0.62;
   }
   function pickQuotes(refs, kws, n){
     var out = [], d = state.bible;
@@ -608,8 +613,13 @@
       if (seen[key] || picked.length >= n) return;
       seen[key] = 1; picked.push(q);
     });
-    if (!picked.length && refs.length && refs[0].sentences.length){
-      picked.push({ text: refs[0].sentences[0], ref: refs[0].name, hit: 0 });
+    if (!picked.length){
+      for (var i = 0; i < refs.length && !picked.length; i++){
+        var cand = (refs[i].sentences || []).filter(function(s){
+          return s.length >= 38 && !isListy(s) && !/^#/.test(s) && !tooClose(s, state.bible.logline);
+        })[0];
+        if (cand) picked.push({ text:cand, ref:refs[i].name, hit:0 });
+      }
     }
     return picked;
   }
@@ -983,12 +993,15 @@
     var doc = docFromName(state.doc.name || '');
     return (doc || stageDef(state.stage)).slug;
   }
+  function folderKey(folder){
+    return folder === MIDDLE ? 'middle' : (folder === OUTBOX ? 'outbox' : 'inbox');
+  }
   function nextName(slug, folder, prefixFinal){
     var doc = docOfSlug(slug);
     var pre = (prefixFinal ? 'final_' : pad2(doc ? doc.n : 1) + '_') + slug + '_v';
     var re = new RegExp('^' + pre.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '(\\d+)_');
     var max = 0;
-    (state.files[folder] || []).forEach(function(f){
+    (state.files[folderKey(folder)] || []).forEach(function(f){
       var m = re.exec(f.name);
       if (m) max = Math.max(max, parseInt(m[1], 10));
     });
