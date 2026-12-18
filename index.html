@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090B11">
 <title>AI작가 이야기 · AI 플랫폼 시안</title>
-<meta name="description" content="AI 작가 ‘이야기’ — 설정 바이블을 고정하고 기획부터 시나리오까지 5단계로 집필하는 장편 창작 플랫폼. 완료된 단계도 수정하고, 이후 단계만 다시 생성합니다.">
+<meta name="description" content="AI 작가 ‘이야기’ — 설정 바이블을 고정하고 기획부터 시나리오까지 5단계로 집필하는 장편 창작 플랫폼. 내 PC의 inbox · middle box · outbox 폴더와 연동해 생성·수정본을 버전별로 쌓고, 확정 시나리오를 아웃박스로 내보냅니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="㈜테이크원">
 <meta property="og:title" content="AI작가 이야기">
@@ -480,6 +480,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
   table.cmp-table thead th:nth-child(2),table.cmp-table thead th:nth-child(3),table.cmp-table td:nth-child(2),table.cmp-table td:nth-child(3){width:64px}
 }
 </style>
+<link rel="stylesheet" href="studio.css">
 <noscript><style>.rv{opacity:1;transform:none}.stage .s{opacity:1}</style></noscript>
 </head>
 <body>
@@ -513,7 +514,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
     </a>
     <nav class="nav-links" aria-label="주요 섹션">
       <a href="#diff">핵심 차별화</a>
-      <a href="#studio">5단계 스튜디오</a>
+      <a href="#studio">스튜디오 · 폴더 연동</a>
       <a href="#plans">플랜 비교</a>
       <a href="#contact">사전체험 문의</a>
     </nav>
@@ -532,17 +533,17 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
         <h1>100쪽을 넘겨도,<br><span class="grad">설정은 무너지지 않습니다.</span></h1>
         <p class="lead">일반 생성형 AI는 회차가 쌓일수록 인물의 말투와 복선을 잃습니다. ‘이야기’는 설정 바이블을 기준값으로 고정하고, 기획부터 시나리오까지 5단계로 집필합니다. 장편의 호흡을 끝까지 유지하는 것이 이 도구의 설계 목적입니다.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#studio">5단계 스튜디오 체험
+          <a class="btn primary" href="#studio">스튜디오 2.0 체험
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="btn ghost" href="#contact">사전체험 문의</a>
         </div>
-        <p class="hero-note">무료는 <b>03 시퀀스</b>를 제외한 4단계, 프로는 5단계 전체 <i></i> 설정 바이블 고정 <i></i> 단계별 버전 보존</p>
+        <p class="hero-note">무료는 <b>03 시퀀스</b>를 제외한 4단계, 프로는 5단계 전체 <i></i> 설정 바이블 고정 <i></i> inbox · middle box · outbox 폴더 연동</p>
         <div class="hero-stats">
           <div><div class="k">01–05</div><div class="v">집필 파이프라인</div></div>
           <div><div class="k">고정</div><div class="v">설정 바이블</div></div>
           <div><div class="k">보존</div><div class="v">단계별 버전</div></div>
-          <div><div class="k">4 · 5</div><div class="v">무료 · 프로 단계</div></div>
+          <div><div class="k">3</div><div class="v">inbox · middle · outbox</div></div>
         </div>
       </div>
 
@@ -700,26 +701,110 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
 <section class="sec" id="studio" style="padding-top:36px">
   <div class="container">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="dot"></span>5단계 스튜디오 · 인터랙티브 데모</p>
-      <h2>직접 눌러 보는 <span class="grad">5단계 스튜디오</span></h2>
-      <p class="lead">데모는 실제 제품의 흐름을 그대로 따릅니다. <b style="color:#DDE1EC;font-weight:600">01 아이디어 기획</b>에서 장르나 인물을 바꾸면 02~05 미리보기가 즉시 갱신되고, <b style="color:#DDE1EC;font-weight:600">[수정 저장 및 이후 단계 동기화]</b>를 누르면 이후 단계만 다시 생성되며 이전 버전이 보존됩니다.</p>
+      <p class="eyebrow"><span class="dot"></span>Studio 2.0 · 로컬 폴더 워크플로우</p>
+      <h2>내 PC 폴더가<br><span class="grad">‘이야기’의 작업실</span>이 됩니다</h2>
+      <p class="lead">프로젝트 폴더를 한 번 연결하면 <b style="color:#DDE1EC;font-weight:600">inbox · middle box · outbox</b> 세 폴더가 자동으로 만들어집니다. 인박스에 기획안과 자료를 넣으면 ‘이야기’가 읽고 시놉시스·트리트먼트에 반영하며, 생성·수정본은 미들박스에 버전별로 쌓이고, 확정된 시나리오는 아웃박스로 나옵니다. 결과물은 PC에서 바로 열어 고칠 수 있습니다.</p>
     </div>
+
+    <div class="wfstrip rv">
+      <div class="wfcard">
+        <span class="wk"><i></i>Inbox</span>
+        <h4>자료를 넣는 곳</h4>
+        <p>기획안·인물 노트·조사 자료·레퍼런스. 텍스트 계열(.md .txt .json .csv)은 본문을 읽어 집필 컨텍스트로 쓰고, 그 외 파일은 목록·메타로 인식합니다.</p>
+        <span class="wfpath">inbox/</span>
+      </div>
+      <div class="wfarrow" aria-hidden="true">→</div>
+      <div class="wfcard mid">
+        <span class="wk"><i></i>Middle box</span>
+        <h4>버전이 쌓이는 곳</h4>
+        <p>생성·수정될 때마다 <b>v01, v02 …</b>와 타임스탬프가 붙은 파일로 자동 저장됩니다. 어떤 판단을 언제 했는지 파일로 남습니다.</p>
+        <span class="wfpath">middle box/02_synopsis_v03_20261218_1130.md</span>
+      </div>
+      <div class="wfarrow" aria-hidden="true">→</div>
+      <div class="wfcard out">
+        <span class="wk"><i></i>Outbox</span>
+        <h4>확정본이 나가는 곳</h4>
+        <p>최종 시나리오는 <b>final_scenario</b>로 아웃박스에 저장합니다. 제작사·작가에게 넘길 파일이 프로젝트 폴더에 그대로 남습니다.</p>
+        <span class="wfpath">outbox/final_scenario_v01_20261218_1140.md</span>
+      </div>
+    </div>
+
+    <div class="fsw rv" id="fsBar">
+      <div class="fsw-l">
+        <span class="fsw-ic" id="fsIcon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M2.5 6.2c0-.9.7-1.6 1.6-1.6h3l1.5 1.7h5.8c.9 0 1.6.7 1.6 1.6v6.4c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6V6.2z" stroke="#A5B4FC" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="fsw-txt">
+          <b id="fsTitle">프로젝트 폴더를 연결해 주세요</b>
+          <span id="fsSub">inbox · middle box · outbox 를 자동으로 만들고, 결과물을 PC에 바로 씁니다</span>
+        </div>
+      </div>
+      <div class="fsw-btns">
+        <button class="btn primary sm" id="btnConnect" type="button">프로젝트 폴더 연결</button>
+        <button class="btn ghost sm" id="btnRefresh" type="button">폴더 새로고침</button>
+        <button class="btn ghost sm" id="btnSample" type="button">예시 자료 넣기</button>
+        <button class="btn ghost sm" id="btnDisconnect" type="button" hidden>연결 해제</button>
+      </div>
+    </div>
+    <p class="fsw-note rv"><span aria-hidden="true">ⓘ</span><span><b>폴더 직접 쓰기</b>는 Chrome·Edge 데스크톱에서 지원됩니다. Safari·Firefox·모바일에서는 브라우저 안의 가상 워크스페이스(파일 영구 보관)로 같은 흐름을 쓰고, 업로드·다운로드로 PC와 주고받습니다. 연결 후 창으로 돌아오면 폴더를 자동으로 다시 읽습니다.</span></p>
 
     <div class="studio-top rv">
       <div class="seg" data-mode="pro" id="segStudio" role="group" aria-label="플랜 모드 선택">
         <span class="seg-ind" aria-hidden="true"></span>
-        <button class="seg-btn" data-mode="free" aria-pressed="false">무료 · 4단계</button>
-        <button class="seg-btn" data-mode="pro" aria-pressed="true">프로 · 5단계</button>
+        <button class="seg-btn" data-mode="free" aria-pressed="false" type="button">무료 · 4단계</button>
+        <button class="seg-btn" data-mode="pro" aria-pressed="true" type="button">프로 · 5단계</button>
       </div>
       <p class="studio-hint" id="modeHint">프로 모드 — <strong>03 시퀀스</strong> 카드를 포함한 5단계 전체가 열려 있습니다.</p>
     </div>
 
-    <div class="studio rv" id="studioApp">
-      <aside class="rail" id="rail" aria-label="집필 단계"></aside>
-      <div class="panel" id="panel"></div>
+    <div class="st2 rv" id="st2">
+      <aside class="st2-rail" aria-label="프로젝트 폴더와 집필 단계">
+        <div class="proj">
+          <span class="proj-k">Project root</span>
+          <b id="projName">연결된 폴더 없음</b>
+          <span class="proj-p" id="projPath">브라우저 가상 워크스페이스 (OPFS)</span>
+          <span class="chip" id="projChip">가상</span>
+        </div>
+        <div class="folders" id="folderList"></div>
+        <div class="stages">
+          <div class="stages-h"><span>집필 파이프라인</span><span id="stageCount">5 / 5</span></div>
+          <div id="stageList"></div>
+        </div>
+      </aside>
+
+      <div class="st2-main">
+        <div class="st2-top">
+          <div class="st2-tabs" id="docTabs" role="tablist" aria-label="집필 단계 문서"></div>
+          <div class="st2-meta" id="docMeta"></div>
+        </div>
+        <div class="st2-tools" id="docTools"></div>
+        <div class="ed-wrap">
+          <textarea id="editor" class="ed" spellcheck="false" aria-label="문서 편집기" placeholder="인박스 자료를 고르고 [이야기에게 생성]을 누르면 이 자리에 초안이 나옵니다. 생성·수정본은 미들박스에 버전별로 자동 저장됩니다. 이 창에서 바로 고쳐 저장할 수 있습니다."></textarea>
+          <div class="ed-foot">
+            <span id="edStats">0자 · 0단어</span>
+            <span id="edState">새 문서</span>
+            <span class="sp" id="edFile">—</span>
+          </div>
+        </div>
+        <div class="refbox" id="refPanel"></div>
+      </div>
     </div>
 
-    <div class="versions rv" id="versions"></div>
+    <div class="st2-versions rv" id="versionPanel"></div>
+
+    <div class="modal" id="pasteModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pasteTitleH">
+        <h4 id="pasteTitleH">텍스트 자료를 inbox에 추가</h4>
+        <p>메일·PDF·한글 문서에서 복사한 기획안이나 인물 노트를 붙여 넣으면, ‘이야기’가 읽을 수 있는 .md 파일로 인박스에 저장됩니다.</p>
+        <label><span class="fl">파일 이름</span><input type="text" id="pasteName" placeholder="기획안_해운대1952.md"></label>
+        <label><span class="fl">본문</span><textarea id="pasteBody" placeholder="기획 의도, 로그라인, 인물, 배경, 참고 자료를 그대로 붙여 넣으세요."></textarea></label>
+        <div class="modal-foot">
+          <button class="btn ghost sm" id="pasteCancel" type="button">취소</button>
+          <button class="btn primary sm" id="pasteAdd" type="button">inbox에 저장</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="fileInput" multiple hidden>
   </div>
 </section>
 
@@ -753,6 +838,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
           <li><span class="ic">✓</span>05 시나리오(대본)</li>
           <li><span class="ic">✓</span>설정 바이블 · 작품 1개</li>
           <li><span class="ic">✓</span>이전 단계 수정 · 이후 단계 동기화</li>
+          <li><span class="ic">✓</span>로컬 폴더 연동 — inbox / middle box / outbox</li>
         </ul>
         <a class="btn ghost" href="#contact">무료로 사전체험 신청</a>
       </div>
@@ -768,6 +854,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
           <li><span class="ic">✓</span>설정 바이블 · 다중 작품</li>
           <li><span class="ic">✓</span>수정 저장 · 이후 단계 동기화</li>
           <li><span class="ic">✓</span>단계별 버전 보존 (v1, v2 …)</li>
+          <li><span class="ic">✓</span>로컬 폴더 연동 — 실제 PC 폴더에 직접 저장</li>
           <li><span class="ic">✓</span>시나리오 대본 내보내기</li>
           <li><span class="ic">✓</span>우선 지원 · 도입 교육</li>
         </ul>
@@ -787,6 +874,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
           <tr><td>이전 단계 수정</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>이후 단계 동기화</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>버전 보존</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>로컬 폴더 연동 (inbox · middle box · outbox)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>시나리오 대본 내보내기</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>도입 교육 · 우선 지원</td><td class="no">—</td><td class="yes">✓</td></tr>
         </tbody>
@@ -879,7 +967,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
         <a href="https://baseai.co.kr" target="_blank" rel="noopener noreferrer">테이크원 홈페이지 ↗</a>
         <a href="https://iyagi.baseai.co.kr" target="_blank" rel="noopener noreferrer">이야기 웹앱 ↗</a>
         <a href="#diff">핵심 차별화</a>
-        <a href="#studio">5단계 스튜디오</a>
+        <a href="#studio">스튜디오 · 폴더 연동</a>
         <a href="#plans">플랜 비교</a>
         <a href="#contact">사전체험 문의</a>
       </div>
@@ -909,614 +997,11 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
 (function(){
   'use strict';
 
-  /* ============================================================
-     Sample project data
-     ============================================================ */
-  var GENRES = {
-    '휴먼 드라마': {
-      logline: '폐관을 앞둔 단관 극장의 주인 {P}가, 30년 전 미상영 필름 한 통을 발견하면서 마지막 상영을 준비한다.',
-      syn2: '필름 복원 작업은 기록과 {P}의 기억을 끊임없이 충돌시킨다. {A}는 {P}가 무엇을 감추고 있는지 의심하기 시작한다.',
-      cue: 7,
-      gist: '상실을 인정하는 방식에 대한 이야기',
-      seq: [
-        ['개점','폐관 통보를 받은 {P}가 마지막 상영을 준비하며 극장의 일상을 다시 연다.'],
-        ['필름','창고에서 30년 전 미상영 필름이 발견되고, {A}가 복원을 맡는다.'],
-        ['균열','필름 속 목소리가 잃어버린 사람의 것과 겹치며 {FLAW}가 드러난다.'],
-        ['추적','{P}는 배급사와 옛 관객을 찾아다니며 필름의 출처를 캔다.'],
-        ['거절','{A}가 복원 중단을 선언하고 두 사람의 신뢰가 갈라진다.'],
-        ['재개','관객들이 자발적으로 모여 마지막 상영을 준비하는 공동 작업이 시작된다.'],
-        ['상영','상영 당일, 필름의 마지막 장면에서 진실이 드러난다.'],
-        ['소등','{P}는 극장을 닫고 남은 사람들과 다음 장면을 시작한다.']
-      ],
-      treat: [
-        ['1막 — 개점','{SET}. {P}는 폐관 통보서를 받고도 상영 시간표를 고친다. {FLAW}가 그의 일상을 규정하고 있다는 사실이 첫 장면에서 드러난다.'],
-        ['2막 — 필름','발견된 필름은 {P}와 {A}를 하나의 작업으로 묶는다. 복원이 진행될수록 기억과 기록이 어긋나고, {A}는 {P}를 신뢰하지 않기 시작한다.'],
-        ['3막 — 소등','마지막 상영에서 두 사람은 각자의 방식으로 잃어버린 것을 인정한다. 극장은 닫히지만 관계는 남는다.']
-      ],
-      script:
-'INT. 극장 상영관 — 밤\n' +
-'빈 좌석 마흔 개. 스크린에는 아직 아무것도 걸리지 않았다.\n' +
-'{P}가 영사실 계단을 내려온다. 손에 폐관 통보서가 들려 있다.\n' +
-'{P}\n' +
-'(낮게)\n' +
-'오늘로 서른두 해야.\n' +
-'{A}가 문가에 서 있다. 팔에 필름 통을 끼고.\n' +
-'{A}\n' +
-'이거, 창고 맨 안쪽에 있었어. 라벨이 없어.\n' +
-'{P}는 통을 받아 든다. 뚜껑 틈으로 먼지가 떨어진다.\n' +
-'\n' +
-'INT. 영사실 — 새벽\n' +
-'필름이 돌아간다. 화면에 {SET}의 골목이 흑백으로 흐른다.\n' +
-'{P}\n' +
-'(모니터를 보며)\n' +
-'여기. 이 목소리.\n' +
-'{A}\n' +
-'아무것도 안 들려요.\n' +
-'{P}\n' +
-'아니. 들려.'
-    },
-    '범죄 스릴러': {
-      logline: '{SET}에서 살인을 목격한 {P}가, 사건을 덮으려는 조직과 수사 사이에서 자신이 본 것을 증명해야 한다.',
-      syn2: '수사는 {A}가 넘긴 기록에서 시작되지만, 제보자의 죽음 이후 {P}는 쫓기는 쪽이 된다. 신뢰는 매번 시험받는다.',
-      cue: 9,
-      gist: '증언의 대가에 대한 이야기',
-      seq: [
-        ['사건','{SET}에서 벌어진 살인을 {P}가 목격한다.'],
-        ['신고','신고 과정에서 진술이 의심받고 사건은 축소된다.'],
-        ['추적','{A}가 사건 기록을 넘기며 두 사람은 자금 흐름을 쫓는다.'],
-        ['배신','내부 제보자가 죽고 {P}의 신원이 조직에 노출된다.'],
-        ['압박','{FLAW}가 판단을 흐리고 {P}는 협상이라는 함정에 들어간다.'],
-        ['반격','증거를 확보하기 위해 {P}와 {A}가 위험을 나눠 맡는다.'],
-        ['대치','조직의 핵심 인물과 마주 앉아 거래와 고발 사이에서 선택한다.'],
-        ['정리','진실은 세상에 나오지만 대가는 남는다.']
-      ],
-      treat: [
-        ['1막 — 사건','{SET}. {P}는 평범한 하루에 목격자가 된다. 축소 수사는 그를 고립시키고, {FLAW}가 첫 판단을 흐린다.'],
-        ['2막 — 추적','{A}와 손잡은 수사는 조직의 자금 흐름을 따라간다. 제보자의 죽음 이후 {P}는 쫓기는 쪽이 되고, 신뢰는 매번 시험받는다.'],
-        ['3막 — 대치','고발을 택한 {P}는 증거를 공개한다. 그러나 {FLAW}가 만든 대가가 마지막에 청구된다.']
-      ],
-      script:
-'EXT. 부두 창고 — 새벽 3시\n' +
-'컨테이너 사이로 물이 떨어진다. {P}는 차 안에서 숨을 죽인다.\n' +
-'굴착기 불빛. 두 남자가 바닥을 파고 있다.\n' +
-'{P}\n' +
-'(혼잣말)\n' +
-'번호판. 저 번호판.\n' +
-'{A}가 조수석에 타며 문을 닫는다.\n' +
-'{A}\n' +
-'찍었어?\n' +
-'{P}\n' +
-'찍었어. 근데 이걸 어디에 갖다 대야 하는지를 모르겠어.\n' +
-'\n' +
-'INT. 조사실 — 오후\n' +
-'탁자 위에 증거 봉투. {A}가 장갑을 낀 채 사진을 펼친다.\n' +
-'{A}\n' +
-'이 사람이 마지막으로 통화한 상대가 너야.\n' +
-'{P}\n' +
-'그럼 나는 이제, 이 사건의 일부야.'
-    },
-    'SF 미스터리': {
-      logline: '{SET}에서 매일 같은 12분이 반복된다는 사실을 알아챈 {P}가, 기록을 남기는 {A}와 함께 반복의 원인을 찾는다.',
-      syn2: '실험은 반복의 경계를 좁히고, 동시에 누군가 이 12분을 관찰하고 있음을 드러낸다. {A}의 로그와 {P}의 기억은 서로 다르게 남는다.',
-      cue: 6,
-      gist: '기록과 기억이 어긋날 때의 이야기',
-      seq: [
-        ['반복','{P}가 같은 12분을 다시 산다.'],
-        ['기록','{A}가 남긴 로그가 반복마다 달라져 있다는 것을 발견한다.'],
-        ['규칙','두 사람은 경계와 예외 조건을 실험으로 좁힌다.'],
-        ['침입','반복 밖에서 온 신호가 시스템에 개입한다.'],
-        ['분열','{FLAW}가 반복을 붙잡으려 하고 {A}는 탈출을 택한다.'],
-        ['교차','반복이 깨지며 기억이 서로 다르게 남는다.'],
-        ['선택','{P}는 남을 것과 잃을 것을 계산한다.'],
-        ['종료','반복이 끝나고 남은 기록이 새로운 사실을 말한다.']
-      ],
-      treat: [
-        ['1막 — 12분','{SET}. {P}는 익숙함을 의심하지 않다가, 같은 낙하물이 세 번째 떨어지는 순간 규칙을 의심한다.'],
-        ['2막 — 실험','{A}의 로그와 {P}의 기억이 어긋난다. 실험은 반복의 경계를 밝히고, 누군가 관찰하고 있음을 드러낸다.'],
-        ['3막 — 종료','반복의 종료를 택한 {P}. 남겨진 기록은 {FLAW}가 무엇을 붙잡고 있었는지 증명한다.']
-      ],
-      script:
-'INT. 관제실 — 반복 41회차\n' +
-'모니터에 같은 시각이 걸려 있다. 04:12.\n' +
-'{P}가 벽시계를 본다. 초침이 12분을 가리키고 멈춘다.\n' +
-'{P}\n' +
-'오늘은, 아까보다 3초 빨라.\n' +
-'{A}가 로그를 넘긴다. 같은 문장이 스물한 번 반복되어 있다.\n' +
-'{A}\n' +
-'내 기록엔 네가 없어. 처음부터.\n' +
-'\n' +
-'EXT. 옥상 — 반복 42회차\n' +
-'바람이 같은 방향으로 분다. {P}가 난간에 손을 얹는다.\n' +
-'{P}\n' +
-'이번엔, 끝까지 가 볼게.\n' +
-'{A}\n' +
-'끝이 있긴 해?'
-    },
-    '시대극': {
-      logline: '{SET}에서 몰락한 가문의 장남 {P}가, 가문의 기록을 지키려는 {A}와 함께 사라진 문장(文帳)을 찾는다.',
-      syn2: '추적은 장부와 사람을 따라간다. 협박이 가족에게 닿으면서 {FLAW}가 결정을 미루게 하고, {A}는 혼자 움직인다.',
-      cue: 8,
-      gist: '기록을 남기는 사람들의 이야기',
-      seq: [
-        ['몰락','{P}의 집안이 재산을 잃고 소문이 거리로 퍼진다.'],
-        ['유물','{A}가 사라진 문장의 일부를 들고 온다.'],
-        ['추적','두 사람은 옛 장부와 증인을 찾아 권력의 회계를 밝힌다.'],
-        ['협박','기록을 없애려는 세력이 {P}의 가족을 압박한다.'],
-        ['결단','{FLAW}가 선택을 흔들고 {P}는 가문의 이름을 건다.'],
-        ['연대','상인과 하인과 서생이 각자의 이유로 기록을 지킨다.'],
-        ['공개','문장이 공개되고 권력의 계산이 드러난다.'],
-        ['유배','이긴 자와 잃은 자가 뒤바뀐 채 시대가 넘어간다.']
-      ],
-      treat: [
-        ['1막 — 몰락','{SET}. {P}의 집안이 무너지고 남은 것은 문서 더미와 이름뿐이다. {A}가 가져온 문장 한 장이 사건의 시작이 된다.'],
-        ['2막 — 추적','추적은 장부와 사람을 따라간다. 협박이 가족에게 닿으면서 {FLAW}가 결정을 미루게 한다.'],
-        ['3막 — 공개','기록은 세상에 나오지만 시대는 {P}를 편들지 않는다. 남은 것은 {A}가 필사한 사본 한 권이다.']
-      ],
-      script:
-'INT. 서재 — 밤\n' +
-'촛불. 책장이 비어 있고 바닥에 문서가 흩어져 있다.\n' +
-'{P}가 장부를 펼친다. 먹이 번진 숫자.\n' +
-'{P}\n' +
-'이 숫자는 곡식이 아니야. 사람이야.\n' +
-'{A}가 문을 닫고 낮게 말한다.\n' +
-'{A}\n' +
-'그 말을 밖에서 하면, 이 집엔 아무도 남지 않습니다.\n' +
-'\n' +
-'EXT. 저잣거리 — 새벽\n' +
-'비가 내린다. {P}가 문장을 품에 넣고 사람들 사이를 지난다.\n' +
-'{A}\n' +
-'(뒤에서)\n' +
-'한 장만 남겨 두시오. 한 장이면 됩니다.'
-    },
-    '로맨스': {
-      logline: '{SET}에서 10년 만에 다시 만난 {P}와 {A}가, 각자의 약속을 지키면서도 서로를 놓지 못하는 사흘을 보낸다.',
-      syn2: '지난날의 약속은 두 사람이 다르게 기억하고 있다. 사흘의 동행은 가까워지지만 {FLAW}가 만든 거리는 다시 벌어진다.',
-      cue: 5,
-      gist: '선택의 형태가 관계를 바꾸는 이야기',
-      seq: [
-        ['재회','{P}와 {A}가 {SET}에서 우연히 마주친다.'],
-        ['오해','지난날의 약속이 서로 다르게 기억되어 있음이 드러난다.'],
-        ['동행','피치 못할 일로 사흘을 함께 보내게 된다.'],
-        ['균열','{FLAW}가 두 사람 사이를 다시 벌린다.'],
-        ['고백','늦은 밤, 각자의 사정이 말해진다.'],
-        ['유예','남은 시간 동안 아무것도 정하지 않기로 한다.'],
-        ['선택','약속과 마음이 충돌하는 순간 각자 다른 쪽을 택한다.'],
-        ['이별','헤어지지만 다음 만남의 가능성만 남긴다.']
-      ],
-      treat: [
-        ['1막 — 재회','{SET}. 재회는 우연처럼 보이지만 두 사람 모두 준비된 얼굴을 하고 있다. 지난날의 약속은 서로 다르게 기억되어 있다.'],
-        ['2막 — 사흘','동행은 대화를 가까이 데려가고, {FLAW}가 만든 거리는 다시 벌어진다.'],
-        ['3막 — 선택','두 사람은 서로를 위해 다른 것을 택한다. 그 선택이 관계의 형태를 바꾼다.']
-      ],
-      script:
-'EXT. 정류장 — 밤\n' +
-'막차가 떠난 뒤. 비가 막 그쳤다.\n' +
-'{P}가 우산을 접는다. {A}는 차표를 손에 쥐고 있다.\n' +
-'{A}\n' +
-'다음 차는 한 시간 뒤야.\n' +
-'{P}\n' +
-'그 한 시간이면, 말할 수 있는 건 다 말해야겠네.\n' +
-'{A}가 웃는다. 처음으로.\n' +
-'\n' +
-'INT. 편의점 앞 — 새벽\n' +
-'형광등 아래 두 사람이 나란히 앉아 있다.\n' +
-'{A}\n' +
-'그때 내가 한 말, 기억해?\n' +
-'{P}\n' +
-'기억해. 다르게.'
-    }
-  };
-
-  var DEFAULTS = {
-    title: '마지막 상영',
-    genre: '휴먼 드라마',
-    logline: '폐관을 앞둔 단관 극장의 주인 정우가, 30년 전 미상영 필름 한 통을 발견하면서 마지막 상영을 준비한다.',
-    protag: '정우',
-    partner: '미래',
-    flaw: '잃어버린 시간을 되돌리려는 집착',
-    setting: '1990년대 말, 항구 도시의 노후 단관 극장',
-    tone: '절제된 정조 · 35mm 질감 · 대사 위주의 롱테이크'
-  };
-
-  var FIELD_LABELS = {
-    title:'작품명', genre:'장르', logline:'로그라인', protag:'주인공',
-    partner:'상대역', flaw:'결점·욕망', setting:'배경', tone:'톤'
-  };
-
-  var STAGES = [
-    {n:1, key:'plan',  name:'아이디어 기획', pro:false},
-    {n:2, key:'syn',   name:'시놉시스',     pro:false},
-    {n:3, key:'seq',   name:'시퀀스',       pro:true},
-    {n:4, key:'treat', name:'트리트먼트',   pro:false},
-    {n:5, key:'script',name:'시나리오 (대본)', pro:false}
-  ];
-
-  var state = {
-    mode: 'pro',
-    stage: 1,
-    version: 1,
-    saved: null,
-    draft: null,
-    dirty: false,
-    versions: []
-  };
-
-  function $(s, r){ return (r||document).querySelector(s); }
+  function $(s, r){ return (r || document).querySelector(s); }
   function esc(s){
     return String(s == null ? '' : s)
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  }
-  function nowLabel(){
-    var d = new Date();
-    var h = String(d.getHours()).padStart(2,'0');
-    var m = String(d.getMinutes()).padStart(2,'0');
-    return h + ':' + m;
-  }
-  /* Korean particle helpers (받침 여부에 따라 조사 선택) */
-  function hasB(w){
-    if (!w) return false;
-    var c = w.charCodeAt(w.length - 1);
-    if (c < 0xAC00 || c > 0xD7A3) return false;
-    return (c - 0xAC00) % 28 > 0;
-  }
-  function josa(w, withB, without){ return w + (hasB(w) ? withB : without); }
-  function fixParticles(s, d){
-    [d.protag, d.partner].filter(Boolean).forEach(function(n){
-      var b = hasB(n);
-      s = s.split(n + '가').join(n + (b ? '이' : '가'))
-           .split(n + '는').join(n + (b ? '은' : '는'))
-           .split(n + '를').join(n + (b ? '을' : '를'))
-           .split(n + '와').join(n + (b ? '과' : '와'));
-    });
-    return s;
-  }
-  function fill(str, d){
-    var map = { P: d.protag || '주인공', A: d.partner || '상대역', SET: d.setting || '배경', FLAW: d.flaw || '결점' };
-    var s = String(str).replace(/\{(P|A|SET|FLAW)\}([가는를와과이은을])/g, function(_, k, p){
-      return withParticle(map[k] || '', p);
-    });
-    s = s
-      .replace(/\{P\}/g, map.P)
-      .replace(/\{A\}/g, map.A)
-      .replace(/\{SET\}/g, map.SET)
-      .replace(/\{FLAW\}/g, map.FLAW);
-    return fixParticles(s, d);
-  }
-  function withParticle(word, p){
-    var b = hasB(word);
-    if (p === '가' || p === '이') return word + (b ? '이' : '가');
-    if (p === '는' || p === '은') return word + (b ? '은' : '는');
-    if (p === '를' || p === '을') return word + (b ? '을' : '를');
-    if (p === '와' || p === '과') return word + (b ? '과' : '와');
-    return word + p;
-  }
-  function T(str){ return fill(str, state.draft); }
-  function G(){ return GENRES[state.draft.genre] || GENRES['휴먼 드라마']; }
-
-  function buildSynopsis(d){
-    var g = GENRES[d.genre] || GENRES['휴먼 드라마'];
-    var setting = josa(d.setting, '을', '를');
-    var flavor = josa(d.flaw, '을', '를');
-    var p1 = '《' + d.title + '》' + (hasB(d.title) ? '은' : '는') + ' ' + setting + ' 배경으로 한 ' + d.genre + '이다. ' + josa(d.protag,'은','는') + ' ' + flavor + ' 안고 살아가며, 사건은 그가 익숙한 질서를 의심하는 순간 시작된다.';
-    var p2 = d.partner + '의 등장은 ' + josa(d.protag,'에게','에게') + ' 협력자이자 거울이다. ' + fill(g.syn2, d);
-    var p3 = '이야기는 ' + josa(d.protag,'이','가') + ' ' + josa(d.flaw,'을','를') + ' 인정하는 순간 수습된다. 결말은 사건의 해결이 아니라 인물의 선택으로 남고, ' + d.tone.split('·')[0].trim() + '의 톤이 마지막까지 유지된다.';
-    return p1 + '\n\n' + p2 + '\n\n' + p3;
-  }
-
-  /* ============================================================
-     Mode
-     ============================================================ */
-  function setMode(mode){
-    state.mode = mode;
-    document.querySelectorAll('.seg').forEach(function(seg){
-      seg.setAttribute('data-mode', mode);
-    });
-    document.querySelectorAll('.seg-btn').forEach(function(b){
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
-    });
-    var hint = $('#modeHint');
-    if (hint){
-      hint.innerHTML = mode === 'pro'
-        ? '프로 모드 — <strong>03 시퀀스</strong> 카드를 포함한 5단계 전체가 열려 있습니다.'
-        : '무료 모드 — <strong>03 시퀀스</strong>가 제외된 4단계입니다. 02 시놉시스 다음이 04 트리트먼트로 이어집니다.';
-    }
-    if (mode === 'free' && state.stage === 3) state.stage = 4;
-
-    var pf = $('#planFree'), pp = $('#planPro');
-    if (pf && pp){
-      var freeOn = mode === 'free';
-      pf.style.borderColor = freeOn ? 'rgba(99,102,241,.45)' : '';
-      pf.style.boxShadow = freeOn ? '0 30px 70px -45px rgba(99,102,241,.65)' : '';
-      pp.style.borderColor = freeOn ? '' : 'rgba(99,102,241,.45)';
-    }
-    renderRail(); renderPanel(); renderVersions();
-  }
-
-  function visibleStages(){
-    return STAGES.filter(function(s){ return state.mode === 'pro' || !s.pro; });
-  }
-
-  /* ============================================================
-     Rail
-     ============================================================ */
-  function renderRail(){
-    var rail = $('#rail');
-    var vs = visibleStages();
-    var html = '<div class="rail-h"><span>집필 단계</span><span>' + vs.length + ' / 5</span></div>';
-    vs.forEach(function(s){
-      var on = state.stage === s.n;
-      var done = s.n < 5;
-      var meta = done
-        ? (state.dirty ? '수정됨 · 저장 대기' : '완료 · v' + state.version)
-        : '작업 중';
-      html += '<button class="stage' + (on ? ' on' : '') + (done ? ' done' : '') + '" data-stage="' + s.n + '" aria-pressed="' + on + '">' +
-        '<span class="n">' + String(s.n).padStart(2,'0') + '</span>' +
-        '<span class="b"><span class="t">' + s.name + '</span><span class="m">' + meta + '</span></span>' +
-        '<span class="s">' + (done ? '수정' : '작성') + '</span>' +
-      '</button>';
-    });
-    if (state.mode === 'free'){
-      var seqIdx = vs.map(function(s){return s.n;}).indexOf(2);
-      html += '<div class="rail-note"><b>03 시퀀스</b>는 프로 전용입니다. 무료 모드에서는 02 시놉시스 다음이 04 트리트먼트로 이어집니다.</div>';
-    } else {
-      html += '<div class="rail-note">완료된 단계도 눌러서 <b>바로 수정</b>할 수 있습니다. 이전 버전은 저장 시 보존됩니다.</div>';
-    }
-    rail.innerHTML = html;
-    rail.querySelectorAll('.stage').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        state.stage = parseInt(btn.getAttribute('data-stage'), 10);
-        renderRail(); renderPanel();
-      });
-    });
-  }
-
-  /* ============================================================
-     Panel
-     ============================================================ */
-  function renderPanel(){
-    var p = $('#panel');
-    var st = STAGES.filter(function(s){ return s.n === state.stage; })[0];
-    if (!st) st = STAGES[0];
-    var head = '<div class="panel-top">' +
-      '<div class="panel-head">' +
-        '<div><span class="pm">STAGE ' + String(st.n).padStart(2,'0') + ' · ' + (st.pro ? 'PRO' : 'FREE + PRO') + '</span>' +
-        '<h3>' + st.name + '</h3></div>' +
-        '<span class="chip ' + (st.n < 5 ? 'ok' : 'warn') + '">' + (st.n < 5 ? '완료 · 수정 가능' : '작업 중') + '</span>' +
-      '</div>' +
-      '<p class="panel-desc">' + descFor(st.n) + '</p>' +
-    '</div>' +
-    '<div class="pending' + (state.dirty ? ' show' : '') + '" id="pendingBar">설정이 바뀌었습니다. 02~05 미리보기에 반영되어 있습니다 — [수정 저장 및 이후 단계 동기화]로 확정하세요.</div>' +
-    bibleHTML();
-
-    var body = '<div class="panel-body">' + bodyFor(st.n) + '</div>';
-
-    var foot = '<div class="panel-foot">' +
-      '<p class="foot-note"><span class="pulse"></span>' +
-        (state.dirty ? '저장 대기 — v' + state.version + '을 기준으로 이후 단계가 재생성됩니다.' : '현재 v' + state.version + ' 기준입니다. 01·02는 언제든 다시 열 수 있습니다.') +
-      '</p>' +
-      '<div class="foot-btns">' +
-        '<button class="btn ghost' + (state.dirty ? '' : '') + '" id="revertBtn"' + (state.dirty ? '' : ' disabled') + '>되돌리기</button>' +
-        '<button class="btn primary" id="syncBtn">수정 저장 및 이후 단계 동기화</button>' +
-      '</div>' +
-    '</div>';
-
-    p.innerHTML = head + body + foot;
-
-    // field wiring
-    p.querySelectorAll('[data-k]').forEach(function(el){
-      el.value = state.draft[el.getAttribute('data-k')] || '';
-      el.addEventListener('input', onFieldInput);
-      el.addEventListener('change', onFieldInput);
-    });
-    var syn = p.querySelector('#synField');
-    if (syn){
-      syn.value = state.draft.synopsis || '';
-      syn.addEventListener('input', function(){
-        state.draft.synopsis = syn.value;
-        markDirty();
-        renderLive();
-      });
-    }
-    var rb = p.querySelector('#revertBtn');
-    if (rb) rb.addEventListener('click', revert);
-    var sb = p.querySelector('#syncBtn');
-    if (sb) sb.addEventListener('click', sync);
-    var goPro = p.querySelector('#goPro');
-    if (goPro) goPro.addEventListener('click', function(){ setMode('pro'); });
-
-    renderLive();
-  }
-
-  function descFor(n){
-    switch(n){
-      case 1: return '장르·로그라인·인물의 기준값을 정합니다. 여기서 확정된 값이 설정 바이블로 고정되어 이후 단계가 참조합니다.';
-      case 2: return '로그라인과 인물 설정을 3문단 시놉시스로 확장합니다. 문장을 직접 고쳐도 이후 단계는 바이블을 기준으로 재생성됩니다.';
-      case 3: return '시놉시스를 8개 시퀀스로 나눠 장면의 기능과 전환점을 설계합니다. 프로 모드 전용 단계입니다.';
-      case 4: return '시퀀스를 1·2·3막의 서술로 확장합니다. 인물의 변화와 복선 회수 지점을 막별로 배치합니다.';
-      default: return '트리트먼트를 씬 단위 대본으로 전환합니다. 지문·대사·전환을 실제 촬영 가능한 형태로 출력합니다.';
-    }
-  }
-
-  function bibleHTML(){
-    var d = state.draft;
-    var g = G();
-    return '<div class="bible">' +
-      '<span class="h"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="#A5B4FC" stroke-width="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7" stroke="#A5B4FC" stroke-width="1.5"/></svg>설정 바이블 · 고정</span>' +
-      '<span class="kv"><i>인물</i><b>' + esc(d.protag) + ' / ' + esc(d.partner) + '</b></span>' +
-      '<span class="kv"><i>세계관</i><b>' + esc(d.setting) + '</b></span>' +
-      '<span class="kv"><i>톤</i><b>' + esc(d.tone) + '</b></span>' +
-      '<span class="kv"><i>복선</i><b>' + g.cue + '개 추적</b></span>' +
-    '</div>';
-  }
-
-  function bodyFor(n){
-    var d = state.draft, g = G();
-    if (n === 1){
-      var opts = Object.keys(GENRES).map(function(k){
-        return '<option' + (k === d.genre ? ' selected' : '') + '>' + esc(k) + '</option>';
-      }).join('');
-      return '<div class="fields">' +
-        '<label class="f"><span class="fl">작품명</span><input type="text" data-k="title" value="' + esc(d.title) + '"></label>' +
-        '<label class="f"><span class="fl">장르</span><select data-k="genre">' + opts + '</select></label>' +
-        '<label class="f wide"><span class="fl">로그라인</span><textarea data-k="logline" rows="2">' + esc(d.logline) + '</textarea></label>' +
-        '<label class="f"><span class="fl">주인공</span><input type="text" data-k="protag" value="' + esc(d.protag) + '"></label>' +
-        '<label class="f"><span class="fl">상대역</span><input type="text" data-k="partner" value="' + esc(d.partner) + '"></label>' +
-        '<label class="f wide"><span class="fl">주인공의 결점 · 욕망</span><input type="text" data-k="flaw" value="' + esc(d.flaw) + '"></label>' +
-        '<label class="f"><span class="fl">배경 (시대 · 공간)</span><input type="text" data-k="setting" value="' + esc(d.setting) + '"></label>' +
-        '<label class="f"><span class="fl">톤</span><input type="text" data-k="tone" value="' + esc(d.tone) + '"></label>' +
-      '</div>' + liveHTML();
-    }
-    if (n === 2){
-      return '<label class="f"><span class="fl">시놉시스 (수정 가능)</span>' +
-        '<textarea id="synField" rows="9" style="min-height:210px;font-size:13.2px;line-height:1.85">' + esc(d.synopsis || '') + '</textarea></label>' +
-        '<p style="margin:10px 0 0;font-size:11.5px;color:var(--txt-3);line-height:1.6">01의 값이 바뀌면 이 문단은 바이블을 기준으로 다시 생성됩니다. 직접 고친 문장은 저장 시점의 버전에 남습니다.</p>' +
-        liveHTML();
-    }
-    if (n === 3){
-      var cards = g.seq.map(function(s, i){
-        return '<div class="seq"><div class="h"><span class="n">SEQ ' + String(i+1).padStart(2,'0') + '</span><span class="t">' + esc(s[0]) + '</span></div>' +
-          '<div class="d">' + esc(T(s[1])) + '</div></div>';
-      }).join('');
-      return '<div class="seq-meta"><span class="chip">8 시퀀스</span><span class="chip">4막 구조</span><span class="chip pro">PRO</span>' +
-        (state.dirty ? '<span class="chip warn">동기화 대기</span>' : '') + '</div>' +
-        '<div class="seq-grid">' + cards + '</div>';
-    }
-    if (n === 4){
-      var acts = g.treat.map(function(a){
-        return '<div class="act"><h4>' + esc(a[0]) + '</h4><p>' + esc(T(a[1])) + '</p></div>';
-      }).join('');
-      return '<div class="script-meta"><span class="chip">A4 12–14매</span><span class="chip">장면 32개</span>' +
-        (state.mode === 'free' ? '<span class="chip">시퀀스 없이 02 → 04 연결</span>' : '') +
-        (state.dirty ? '<span class="chip warn">동기화 대기</span>' : '') + '</div>' +
-        '<div class="acts">' + acts + '</div>';
-    }
-    var lines = T(g.script).split('\n');
-    var cues = [state.draft.protag, state.draft.partner];
-    var out = lines.map(function(line){
-      var l = line.trim();
-      if (!l) return '<span class="gap"></span>';
-      if (/^(INT|EXT)\./.test(l)) return '<span class="slug">' + esc(l) + '</span>';
-      if (cues.indexOf(l) >= 0) return '<span class="cue">' + esc(l) + '</span>';
-      if (l.charAt(0) === '(') return '<span class="par">' + esc(l) + '</span>';
-      return '<span class="act">' + esc(l) + '</span>';
-    }).join('');
-    return '<div class="script-meta"><span class="chip">예상 95–110매</span><span class="chip">' + (state.mode === 'pro' ? '시퀀스 기반' : '4단계 기준') + '</span>' +
-      (state.dirty ? '<span class="chip warn">동기화 대기</span>' : '') + '</div>' +
-      '<pre class="script">' + out + '</pre>';
-  }
-
-  function liveHTML(){
-    return '<div class="live" id="liveWrap">' +
-      '<div class="live-h"><span class="d"></span>이후 단계 미리보기 · 실시간</div>' +
-      '<div class="live-grid" id="liveGrid"></div>' +
-    '</div>';
-  }
-
-  function renderLive(){
-    var grid = $('#liveGrid');
-    if (!grid) return;
-    var d = state.draft, g = GENRES[d.genre] || GENRES['휴먼 드라마'];
-    var syn = (d.synopsis || buildSynopsis(d)).split('\n')[0];
-    var sc = T(g.script).split('\n').filter(function(x){ return x.trim(); });
-    var scene = sc.slice(0, 3).join(' / ');
-    var mid = state.mode === 'pro'
-      ? '<div class="k">03 시퀀스</div><div class="v">' + esc(g.seq[0][0] + ' — ' + T(g.seq[0][1])) + ' <em>' + esc(g.seq[1][0] + ' — ' + T(g.seq[1][1])) + '</em></div>'
-      : '<div class="k">04 트리트먼트</div><div class="v">' + esc(T(g.treat[0][1])) + '</div>';
-    grid.innerHTML =
-      '<div class="lv"><div class="k">02 시놉시스</div><div class="v">' + esc(syn) + '</div></div>' +
-      '<div class="lv">' + mid + '</div>' +
-      '<div class="lv"><div class="k">05 시나리오</div><div class="v">' + esc(scene) + '</div></div>';
-  }
-
-  /* ============================================================
-     Edit / sync
-     ============================================================ */
-  function onFieldInput(e){
-    var k = e.target.getAttribute('data-k');
-    var v = e.target.value;
-    if (k === 'genre'){
-      state.draft.genre = v;
-      state.draft.logline = fill(GENRES[v].logline, state.draft);
-      state.draft.synopsis = buildSynopsis(state.draft);
-      var lg = $('#panel').querySelector('[data-k="logline"]');
-      if (lg) lg.value = state.draft.logline;
-      var sf = $('#synField');
-      if (sf) sf.value = state.draft.synopsis;
-    } else {
-      state.draft[k] = v;
-      if (k !== 'synopsis') state.draft.synopsis = buildSynopsis(state.draft);
-    }
-    markDirty();
-    renderLive();
-    var b = $('.bible');
-    if (b) b.outerHTML = bibleHTML();
-    var note = $('.foot-note');
-    if (note) note.innerHTML = '<span class="pulse"></span>저장 대기 — v' + state.version + '을 기준으로 이후 단계가 재생성됩니다.';
-    var rb = $('#revertBtn');
-    if (rb) rb.disabled = false;
-  }
-
-  function markDirty(){
-    if (state.dirty) return;
-    state.dirty = true;
-    var pb = $('#pendingBar');
-    if (pb) pb.classList.add('show');
-    renderRail();
-  }
-
-  function revert(){
-    state.draft = JSON.parse(JSON.stringify(state.saved));
-    state.dirty = false;
-    renderRail(); renderPanel();
-    toast('수정을 되돌렸습니다 · v' + state.version + ' 기준');
-  }
-
-  function changedLabels(a, b){
-    var out = [];
-    Object.keys(FIELD_LABELS).forEach(function(k){
-      if (a[k] !== b[k]) out.push(FIELD_LABELS[k]);
-    });
-    return out;
-  }
-
-  function sync(){
-    var changed = changedLabels(state.saved, state.draft);
-    var before = state.version;
-    state.saved = JSON.parse(JSON.stringify(state.draft));
-    state.version = state.version + 1;
-    state.dirty = false;
-    var label = changed.length
-      ? changed.join(' · ') + ' 수정 → 이후 02–05 재생성'
-      : '변경 없음 → v' + state.version + ' 기준으로 재생성';
-    state.versions.unshift({
-      v: state.version,
-      time: nowLabel(),
-      label: label
-    });
-    renderRail(); renderPanel(); renderVersions();
-    toast('v' + state.version + ' 저장 · 이후 단계 재생성 완료 · v' + before + ' 보존');
-  }
-
-  function renderVersions(){
-    var box = $('#versions');
-    if (!box) return;
-    var rows = state.versions.map(function(v, i){
-      return '<li class="vitem"><span class="v">v' + v.v + '</span><span class="t">' + v.time + '</span>' +
-        '<span class="d">' + esc(v.label) + '</span>' +
-        (i === 0 ? '<span class="cur">현재</span>' : '') + '</li>';
-    }).join('');
-    box.innerHTML = '<div class="vh"><h4>버전 기록</h4><span>이전 버전은 삭제되지 않고 보존됩니다 · 모드: ' + (state.mode === 'pro' ? '프로 5단계' : '무료 4단계') + '</span></div>' +
-      '<ul class="vlist">' + rows + '</ul>';
-  }
-
-  var toastTimer = null;
-  function toast(msg){
-    var t = $('#toast');
-    $('#toastText').textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 4200);
   }
 
   /* ============================================================
@@ -1624,25 +1109,6 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
     submitBtn.textContent = '문의 보내기';
   }
 
-  /* ============================================================
-     Init
-     ============================================================ */
-  state.saved = JSON.parse(JSON.stringify(DEFAULTS));
-  state.saved.synopsis = buildSynopsis(state.saved);
-  state.draft = JSON.parse(JSON.stringify(state.saved));
-  state.versions = [{
-    v: 1,
-    time: (function(){ var d = new Date(Date.now() - 6*60000); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); })(),
-    label: '초기 생성 — 01 아이디어 기획에서 5단계 전체 생성'
-  }];
-
-  document.querySelectorAll('.seg-btn').forEach(function(b){
-    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
-  });
-
-  setMode('pro');
-  renderVersions();
-
   // reveal
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
@@ -1656,5 +1122,6 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px;background:rgba(8,10
   }
 })();
 </script>
+<script src="studio.js" defer></script>
 </body>
 </html>
