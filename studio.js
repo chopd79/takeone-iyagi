@@ -468,11 +468,14 @@
 
   function stageDef(n){ return DOCS.filter(function(d){ return d.n === n; })[0] || DOCS[0]; }
   function visibleDocs(){ return DOCS.filter(function(d){ return state.mode === 'pro' || !d.pro; }); }
+  function docOfSlug(slug){
+    return DOCS.filter(function(d){ return d.slug === slug; })[0] || null;
+  }
   function docFromName(name){
-    var m = /^(?:final_)?(0[1-5])_([a-z]+)_v(\d+)_/i.exec(name || '');
+    var m = /^(?:final_)?(?:(0[1-5])_)?([a-z]+)_v(\d+)_/i.exec(name || '');
     if (!m) return null;
-    var n = parseInt(m[1], 10);
-    return stageDef(n);
+    if (m[1]) return stageDef(parseInt(m[1], 10));
+    return docOfSlug(m[2]);
   }
   function versionOf(name){
     var m = /_v(\d+)_/.exec(name || '');
@@ -548,6 +551,13 @@
       var first = String(n).split(/[(\s,·]/)[0];
       if (first && first.length <= 6 && names.indexOf(first) < 0) names.push(first);
     });
+    lines.forEach(function(l){
+      var m2 = l.match(/^[-*•]?\s*([가-힣]{2,4})\s*[\(（]\s*(\d{1,3})?/);
+      if (m2 && m2[2]){
+        var nm = m2[1];
+        if (names.indexOf(nm) < 0 && nm.length >= 2) names.push(nm);
+      }
+    });
     return {
       name: name, chars: t.length, kind:'text',
       headings: headings.slice(0, 8),
@@ -559,18 +569,33 @@
   }
 
   function allKeywords(refs){
-    var score = {};
+    var score = {}, d = state.bible;
+    var skip = [d.protag, d.partner, d.genre, d.title];
     refs.forEach(function(r){
       (r.keywords || []).forEach(function(k, i){
+        if (skip.indexOf(k) >= 0) return;
         score[k] = (score[k] || 0) + (i < 6 ? 2 : 1);
       });
     });
     return Object.keys(score).sort(function(a,b){ return score[b] - score[a]; });
   }
+  function norm(s){ return String(s).replace(/[\s.,!?。'"“”‘’()\[\]{}·:;—–-]/g, ''); }
+  function isListy(s){
+    return (s.match(/[,、·]/g) || []).length >= 3 || /키워드\s*[:：]/.test(s) || /^[-*•\d]/.test(s);
+  }
+  function tooClose(s, base){
+    var a = norm(s), b = norm(base);
+    if (!a || !b) return false;
+    if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return true;
+    var head = b.slice(0, 18);
+    return head.length >= 10 && a.indexOf(head) >= 0;
+  }
   function pickQuotes(refs, kws, n){
-    var out = [];
+    var out = [], d = state.bible;
     refs.forEach(function(r){
       (r.sentences || []).forEach(function(s){
+        if (s.length < 22 || isListy(s) || /^#/.test(s)) return;
+        if (tooClose(s, d.logline) || tooClose(s, d.setting)) return;
         var hit = 0;
         kws.slice(0, 8).forEach(function(k){ if (s.indexOf(k) >= 0) hit++; });
         if (hit >= 2) out.push({ text:s, ref:r.name, hit:hit });
@@ -707,9 +732,10 @@
     if (!ctx.refs.length){
       o.push('- 선택된 인박스 자료가 없습니다. inbox/ 에 기획안·인물 노트를 넣고 다시 생성하면 이 항목이 채워집니다.');
     } else {
+      var where = ['1막 — 도입부 배경과 인물의 일상', '2막 — 전환점의 사건', '3막 — 회수 장면', '인물의 습관과 소품'];
       ctx.refs.forEach(function(r, i){
         o.push('- 《' + r.name + '》 · ' + (r.chars ? r.chars.toLocaleString() + '자' : '메타만 인식') + (r.keywords.length ? ' · 키워드: ' + r.keywords.slice(0, 6).join(', ') : ''));
-        o.push('  → 반영: ' + (SEQ_FN[(i + 1) % 8].split(' — ')[0]) + ' / ' + (pickKw(ctx, i) || '톤') + ' 소재를 2막 전환점에 배치');
+        o.push('  → 반영: ' + where[i % where.length] + (r.keywords.length ? ' — ' + r.keywords.slice(0, 2).join('·') + ' 요소' : '') + (r.headings.length ? ' / 자료의 "' + r.headings[0].slice(0,24) + '" 항목' : ''));
       });
     }
     o.push('');
@@ -749,17 +775,17 @@
       + fillT(g.logline, d) + ' ' + josa(d.protag, '은', '는') + ' ' + josa(d.flaw, '을', '를') + ' 안고 살아가며, 사건은 그가 익숙한 질서를 의심하는 순간 시작된다.');
     o.push('');
     o.push(d.partner + '의 등장은 ' + josa(d.protag, '에게', '에게') + ' 협력자이자 거울이다. ' + fillT(g.syn2, d)
-      + ' 두 사람이 주고받는 ' + k1 + '과 ' + k2 + '에 대한 해석은 끝까지 하나로 합쳐지지 않는다.');
+      + ' 두 사람이 주고받는 ' + josa(k1, '에', '에') + ' 대한 해석은 끝까지 하나로 합쳐지지 않는다.');
     o.push('');
     if (q1){
-      o.push('자료 《' + q1.ref + '》가 남긴 "' + q1.text + '"라는 문장은 2막의 중심 장면으로 옮겨진다. ' + k3
-        + josa(k3, '이', '가') + ' 단순한 소품이 아니라 인물이 감추고 있는 것을 드러내는 장치가 되면서, ' + d.partner
+      o.push('자료 《' + q1.ref + '》가 남긴 "' + q1.text + '"라는 문장은 2막의 중심 장면으로 옮겨진다. ' + josa(k3, '이', '가')
+        + ' 단순한 소품이 아니라 인물이 감추고 있는 것을 드러내는 장치가 되면서, ' + d.partner
         + '의 신뢰는 무너지고 ' + d.protag + '는 자기 기억을 의심하기 시작한다.');
       o.push('');
     }
     o.push('이야기는 ' + josa(d.protag, '이', '가') + ' ' + josa(d.flaw, '을', '를') + ' 인정하는 순간 수습된다. '
       + '결말은 사건의 해결이 아니라 인물의 선택으로 남고, ' + d.tone.split('·')[0].trim() + '의 톤이 마지막 장면까지 유지된다. '
-      + (q2 ? '마지막에 "' + q2.text + '"가 회수되며 도입부의 장면이 다른 의미로 다시 읽힌다.' : '도입부의 장면이 마지막에 다른 의미로 다시 읽힌다.'));
+      + (q2 ? '마지막에 "' + q2.text + '"라는 문장이 회수되며 도입부의 장면이 다른 의미로 다시 읽힌다.' : '도입부의 장면이 마지막에 다른 의미로 다시 읽힌다.'));
     o.push(refFooter(ctx));
     return o.join('\n');
   }
@@ -958,7 +984,8 @@
     return (doc || stageDef(state.stage)).slug;
   }
   function nextName(slug, folder, prefixFinal){
-    var pre = (prefixFinal ? 'final_' : '') + slug + '_v';
+    var doc = docOfSlug(slug);
+    var pre = (prefixFinal ? 'final_' : pad2(doc ? doc.n : 1) + '_') + slug + '_v';
     var re = new RegExp('^' + pre.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '(\\d+)_');
     var max = 0;
     (state.files[folder] || []).forEach(function(f){
